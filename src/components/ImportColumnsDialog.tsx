@@ -3,6 +3,7 @@ import type { WorkOrder } from "../types";
 import {
   IMPORT_FIELDS,
   buildWorkOrders,
+  dropDuplicateWorkOrders,
   detectTable,
   guessMapping,
   learnFromMapping,
@@ -44,7 +45,9 @@ export default function ImportColumnsDialog({ fileName, sheets, learned, onCance
   const { grid, rows, headers } = tableShape(sheets, sheetIndex, headerRow);
   const [mapping, setMapping] = useState<ColumnMapping>(() => guessMapping(headers, rows.slice(0, 30), learned));
 
-  const workOrders = buildWorkOrders(grid, headerRow, mapping);
+  // Duplicates (same WO #, count, bulk item and WO qty) come out on import;
+  // a started copy is the one that stays.
+  const { kept: workOrders, removed: duplicates } = dropDuplicateWorkOrders(buildWorkOrders(grid, headerRow, mapping));
   const lineCount = new Set(workOrders.map((w) => w.line)).size;
   const missing = IMPORT_FIELDS.filter((f) => "required" in f && f.required && !mapping.includes(f.key));
   const [showColumns, setShowColumns] = useState(missing.length > 0);
@@ -94,6 +97,13 @@ export default function ImportColumnsDialog({ fileName, sheets, learned, onCance
             ✓ Found <strong>{workOrders.length}</strong> work order{workOrders.length === 1 ? "" : "s"} on{" "}
             <strong>{lineCount}</strong> line{lineCount === 1 ? "" : "s"}. Check the first few rows below, then click the
             blue button.
+            {duplicates.length > 0 && (
+              <div className="import-duplicates">
+                Took out <strong>{duplicates.length}</strong> duplicate work order{duplicates.length === 1 ? "" : "s"}{" "}
+                (same WO #, count, bulk item and WO qty; a started one stays):{" "}
+                {duplicates.map((w) => `WO ${w.wo} (${w.line})`).join(", ")}.
+              </div>
+            )}
           </div>
         ) : (
           <div className="import-status import-problem">

@@ -267,3 +267,35 @@ export function learnFromMapping(
   });
   return next;
 }
+
+// Duplicate work orders: the same WO number, count, bulk item and WO
+// quantity. One copy stays - the one furthest along (% Complete above 0
+// means it's started, in production), else the first in the file. Rows
+// with no WO number are never treated as duplicates.
+export function dropDuplicateWorkOrders(workOrders: WorkOrder[]): { kept: WorkOrder[]; removed: WorkOrder[] } {
+  const keyOf = (w: WorkOrder) => {
+    const wo = w.wo.trim();
+    if (!wo) return null;
+    const qty = w.woQuantity === "" ? "" : String(Number(w.woQuantity));
+    return JSON.stringify([wo.toUpperCase(), w.count.trim().toUpperCase(), w.bulkItem.trim().toUpperCase(), qty]);
+  };
+  const pct = (w: WorkOrder) => {
+    const n = w.percentComplete === "" ? 0 : Number(w.percentComplete);
+    return Number.isFinite(n) ? n : 0;
+  };
+  const best = new Map<string, WorkOrder>();
+  for (const w of workOrders) {
+    const key = keyOf(w);
+    if (key === null) continue;
+    const held = best.get(key);
+    if (!held || pct(w) > pct(held)) best.set(key, w);
+  }
+  const kept: WorkOrder[] = [];
+  const removed: WorkOrder[] = [];
+  for (const w of workOrders) {
+    const key = keyOf(w);
+    if (key === null || best.get(key) === w) kept.push(w);
+    else removed.push(w);
+  }
+  return { kept, removed };
+}

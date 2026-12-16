@@ -8,7 +8,18 @@ together.
 
 ## What's in the next update
 
-Nothing yet.
+1. **Duplicate work orders come out on import.** A duplicate is the same
+   WO #, count, bulk item and WO quantity (line, seq and the rest don't
+   matter). One copy stays: the one already started (% Complete above 0,
+   the furthest along if more than one), else the first in the file. Rows
+   with no WO # are never duplicates. The import box says how many came
+   out and lists them (WO # and line) before you click Replace. Only the
+   Excel import does this; rows typed in by hand and saved schedules
+   aren't touched. Tested: unit tests in 3 time zones (started copy stays
+   even when it's later, any one field different keeps both, case and
+   spaces ignored, blank WO # kept), typecheck, lint and build; on the
+   test database, a file with 7 rows imported as 4 with the 45% copy kept
+   and both 900002 rows (different qty) kept.
 
 ---
 
