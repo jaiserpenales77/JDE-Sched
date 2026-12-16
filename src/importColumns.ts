@@ -268,8 +268,9 @@ export function learnFromMapping(
   return next;
 }
 
-// Duplicate work orders: the same WO number, count, bulk item and WO
-// quantity. One copy stays - the one furthest along (% Complete above 0
+// Duplicate work orders: on the same line, the same WO number, count, bulk
+// item and WO quantity. The same WO on another line isn't a duplicate. One
+// copy stays - the one furthest along (% Complete above 0
 // means it's started, in production), else the first in the file. Rows
 // with no WO number are never treated as duplicates.
 export function dropDuplicateWorkOrders(workOrders: WorkOrder[]): { kept: WorkOrder[]; removed: WorkOrder[] } {
@@ -277,7 +278,7 @@ export function dropDuplicateWorkOrders(workOrders: WorkOrder[]): { kept: WorkOr
     const wo = w.wo.trim();
     if (!wo) return null;
     const qty = w.woQuantity === "" ? "" : String(Number(w.woQuantity));
-    return JSON.stringify([wo.toUpperCase(), w.count.trim().toUpperCase(), w.bulkItem.trim().toUpperCase(), qty]);
+    return JSON.stringify([w.line.trim().toUpperCase(), wo.toUpperCase(), w.count.trim().toUpperCase(), w.bulkItem.trim().toUpperCase(), qty]);
   };
   const pct = (w: WorkOrder) => {
     const n = w.percentComplete === "" ? 0 : Number(w.percentComplete);

@@ -45,7 +45,7 @@ export default function ImportColumnsDialog({ fileName, sheets, learned, onCance
   const { grid, rows, headers } = tableShape(sheets, sheetIndex, headerRow);
   const [mapping, setMapping] = useState<ColumnMapping>(() => guessMapping(headers, rows.slice(0, 30), learned));
 
-  // Duplicates (same WO #, count, bulk item and WO qty) come out on import;
+  // Duplicates (same line, WO #, count, bulk item and WO qty) come out on import;
   // a started copy is the one that stays.
   const { kept: workOrders, removed: duplicates } = dropDuplicateWorkOrders(buildWorkOrders(grid, headerRow, mapping));
   const lineCount = new Set(workOrders.map((w) => w.line)).size;
@@ -100,7 +100,7 @@ export default function ImportColumnsDialog({ fileName, sheets, learned, onCance
             {duplicates.length > 0 && (
               <div className="import-duplicates">
                 Took out <strong>{duplicates.length}</strong> duplicate work order{duplicates.length === 1 ? "" : "s"}{" "}
-                (same WO #, count, bulk item and WO qty; a started one stays):{" "}
+                (same line, WO #, count, bulk item and WO qty; a started one stays):{" "}
                 {duplicates.map((w) => `WO ${w.wo} (${w.line})`).join(", ")}.
               </div>
             )}
