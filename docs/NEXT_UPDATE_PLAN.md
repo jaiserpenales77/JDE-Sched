@@ -8,16 +8,7 @@ together.
 
 ## What's in the next update
 
-1. **Import week plan looks like a button.** A supervisor didn't know it
-   was one, so the week plan wasn't being updated. It's now a big solid
-   blue button with an upload icon, the label "Import week plan" in bold
-   and a hint under it, "Click to load this week's plan (Excel)". It has
-   a raised edge, a darker hover, a pressed look when clicked and a focus
-   ring, and says "Importing…" while it reads the file. Same place (Lines
-   panel), same steps.
-   Tested: typecheck, lint and build; on the test database, light and
-   dark mode screenshots, and a click still opens the file picker (no
-   page errors).
+Nothing yet.
 
 ## Running the update
 
@@ -44,6 +35,19 @@ once it's live.
 ---
 
 ## Released
+
+### 2026-12-16: Import week plan is a clear button
+
+1. **Import week plan looks like a button.** A supervisor didn't know it
+   was one, so the week plan wasn't being updated. It's now a big solid
+   blue button with an upload icon, the label "Import week plan" in bold
+   and a hint under it, "Click to load this week's plan (Excel)". It has
+   a raised edge, a darker hover, a pressed look when clicked and a focus
+   ring, and says "Importing…" while it reads the file. Same place (Lines
+   panel), same steps.
+   Tested: typecheck, lint and build; on the test database, light and
+   dark mode screenshots, and a click still opens the file picker (no
+   page errors).
 
 ### 2026-12-16: Duplicate work orders out on import; darker printout grays
 
