@@ -445,6 +445,8 @@ export interface ScheduleLine {
   // The notes printed across the top of the line's box: the automatic ones
   // (PM prep) first, then the one typed in the Lines panel.
   lineNotes: string[];
+  // The PM's shift ("12/16 1st shift") when this is the line's first run since it, else "".
+  postPmAfter: string;
   // The statuses it would have with nothing picked (the week plan's, else
   // the file's tags), for the Lines panel's dashed "automatic" outline, and
   // whether they come from the week plan.
@@ -459,8 +461,7 @@ export const PM_PREP_NOTE =
   "Prepare the line for Planned Maintenance at the end of the shift: remove the caps and bottles from the hoppers, and make sure all Zone 1 components are off the line.";
 
 // A line that runs this shift for the first time since a PM (week plan).
-export const POST_PM_PREFIX = "Post PM";
-export const postPmNote = (pmShift: string) => `${POST_PM_PREFIX}: first run since the PM on ${pmShift}.`;
+export const POST_PM_NOTE = "Post Planned Maintenance: provide feedback on any issues that occurred after the PM.";
 
 // The notes for a line's box: Post PM when it runs this shift for the first
 // time since a PM, PM prep when it runs this shift and next shift is PM /
@@ -468,7 +469,7 @@ export const postPmNote = (pmShift: string) => `${POST_PM_PREFIX}: first run sin
 export function lineNotesFor(runs: boolean, next: RunStatus | "", typed: string | undefined, pmBefore?: string): string[] {
   const note = String(typed ?? "").replace(/\s+/g, " ").trim();
   return [
-    ...(runs && pmBefore ? [postPmNote(pmBefore)] : []),
+    ...(runs && pmBefore ? [POST_PM_NOTE] : []),
     ...(runs && next === "PM / CLEANING" ? [PM_PREP_NOTE] : []),
     ...(note ? [note] : []),
   ];
@@ -536,7 +537,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
       thisShift: setup.thisShift && pickCounts(setup, !!plan?.thisCovered, plan) ? setup.thisShift : ("" as LineStatusPick),
       nextShift: setup.nextShift && pickCounts(setup, !!plan?.nextCovered, plan) ? setup.nextShift : ("" as LineStatusPick),
     };
-    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore), auto, picks };
+    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore), postPmAfter: plan?.pmBefore ?? "", auto, picks };
   });
   return { lines, end };
 }

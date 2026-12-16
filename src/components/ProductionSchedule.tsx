@@ -24,7 +24,7 @@ import {
   formatClock,
   parseClock,
 } from "../scheduleLogic";
-import { asOfNow, defaultLineSetup, LINE_NOTE_MAX, lineKey, lineNumber, PM_PREP_NOTE, POST_PM_PREFIX, whenText } from "../scheduleRun";
+import { asOfNow, defaultLineSetup, LINE_NOTE_MAX, lineKey, lineNumber, PM_PREP_NOTE, POST_PM_NOTE, whenText } from "../scheduleRun";
 import { compareKeys, planShiftLabel } from "../linePlan";
 import type { WeekPlan } from "../linePlan";
 import type { ScheduleLine } from "../scheduleRun";
@@ -518,13 +518,11 @@ function LinesPanel({
                       value={line.setup.note}
                       onCommit={(v) => update([line], () => ({ note: v.replace(/\s+/g, " ").trim() }))}
                     />
-                    {line.lineNotes
-                      .filter((n) => n.startsWith(`${POST_PM_PREFIX}:`))
-                      .map((n) => (
-                        <span key={n} className="run-note-auto" title={n}>
-                          + Post PM note (first run since the PM)
-                        </span>
-                      ))}
+                    {line.lineNotes.includes(POST_PM_NOTE) && (
+                      <span className="run-note-auto" title={POST_PM_NOTE}>
+                        + Post Planned Maintenance note (PM on {line.postPmAfter})
+                      </span>
+                    )}
                     {line.lineNotes.includes(PM_PREP_NOTE) && (
                       <span className="run-note-auto" title={PM_PREP_NOTE}>
                         + PM prep note (next shift is PM)
