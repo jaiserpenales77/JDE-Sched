@@ -384,7 +384,13 @@ function LinesPanel({
       </p>
       <div className="run-plan">
         <button className="btn primary run-plan-btn" disabled={importing} onClick={() => planInput.current?.click()}>
-          {importing ? "Importing…" : "📅 Import week plan"}
+          <svg className="run-plan-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" />
+          </svg>
+          <span className="run-plan-btn-text">
+            <span className="run-plan-btn-label">{importing ? "Importing…" : "Import week plan"}</span>
+            <span className="run-plan-btn-hint">Click to load this week's plan (Excel)</span>
+          </span>
         </button>
         <input
           ref={planInput}

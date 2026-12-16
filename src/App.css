@@ -5035,21 +5035,45 @@ table.run-lines {
 /* A big, solid button so it reads as one: raised, darker when hovered,
    pressed in when clicked, with a clear focus ring. */
 .btn.run-plan-btn {
-  padding: 9px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 8px 18px 8px 14px;
   border-width: 2px;
-  border-color: var(--accent-dark);
+  border-color: color-mix(in srgb, var(--accent) 70%, #000);
   border-radius: 8px;
   font-size: 15px;
   font-weight: 700;
-  box-shadow: 0 2px 0 var(--accent-dark), 0 3px 8px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 70%, #000), 0 3px 8px rgba(0, 0, 0, 0.18);
   transition: transform 0.06s, box-shadow 0.06s, background 0.12s;
 }
+.run-plan-icon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.run-plan-btn-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.run-plan-btn-hint {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.9;
+}
 .btn.run-plan-btn:hover {
-  background: var(--accent-dark);
+  background: color-mix(in srgb, var(--accent) 80%, #000);
 }
 .btn.run-plan-btn:active {
   transform: translateY(2px);
-  box-shadow: 0 0 0 var(--accent-dark), 0 1px 3px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 0 0 transparent, 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 .btn.run-plan-btn:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
