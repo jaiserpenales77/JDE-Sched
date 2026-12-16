@@ -21,22 +21,17 @@ together.
    both.
 2. **The Hub's allergen list wins over N.** A work order whose Allergen
    box says **N** is still an allergen when the Hub's allergen list
-   (Stored Data) has its FG item or its bulk item (FG item first): it
-   takes the list's code, the allergen
+   (Stored Data) has its FG item: it takes the list's code, the allergen
    highlight, the A column and the allergen changeover/QA lines. A code in
    the box (S, M, ...) still wins over the list, and a blank box still
    takes the list's code. Hovering the box in the table says the list
    wins. (Before, N meant none whatever the list said.) Tested: unit tests
-   in 3 time zones (any letter but N kept; N or n with a listed FG or
-   bulk item, like BU001620, takes the list's code and highlight; the FG
-   item's code before its bulk's; N with nothing listed stays none; blank
-   takes the list; saved work orders unchanged), typecheck, lint and
-   build.
+   in 3 time zones (S kept; N or n with a listed item takes the list's
+   code and highlight; N with an unlisted item stays none; blank takes
+   the list; saved work orders unchanged), typecheck, lint and build.
    **Job Instruction:** no change.
-   **How to check it:** a work order whose FG item or bulk item is on the
-   Hub's allergen list, with N in its Allergen box, prints highlighted as
-   an allergen, with the list's code. (BU001620 needs adding to the list
-   first.)
+   **How to check it:** an item on the Hub's allergen list with N in its
+   Allergen box prints highlighted as an allergen, with the list's code.
 
 ---
 
