@@ -8,31 +8,7 @@ together.
 
 ## What's in the next update
 
-1. **Duplicate work orders come out on import.** A duplicate is on the
-   same line with the same WO #, count, bulk item and WO quantity (seq
-   and the rest don't matter). The same WO on another line stays. One copy stays: the one already started (% Complete above 0,
-   the furthest along if more than one), else the first in the file. Rows
-   with no WO # are never duplicates. The import box says how many came
-   out and lists them (WO # and line) before you click Replace. Only the
-   Excel import does this; rows typed in by hand and saved schedules
-   aren't touched. Tested: unit tests in 3 time zones (started copy stays
-   even when it's later, any one field different keeps both, case and
-   spaces ignored, blank WO # kept, same WO on another line kept),
-   typecheck, lint and build; on the test database, a file with 7 rows
-   imported as 5: the 45% copy kept on line 5, the copy on line 9 kept,
-   both 900002 rows (different qty) kept.
-2. **Darker grays on the printed schedule,** so they don't fade when the
-   printer is low on ink. Line boxes: grid lines, the Not scheduled box
-   and next-shift cell, greyed-out rows, "Not Started Yet", "no rate" and
-   the no-work-orders text. The other designs (Clean grid, Striped, Line
-   bands, Modern): their light gray lines and shading, and the title
-   date. Text on the grays stays dark and readable. The app's own screens
-   don't change; the print preview does, since it is the printout. The
-   Column headers fill is a setting (Customize Print Design), so it's
-   left as set. Tested: typecheck, lint and build; print preview checked
-   on the test database (no page errors).
-
----
+Nothing yet.
 
 ## Running the update
 
@@ -59,6 +35,34 @@ once it's live.
 ---
 
 ## Released
+
+### 2026-12-16: Duplicate work orders out on import; darker printout grays
+
+1. **Duplicate work orders come out on import.** A duplicate is on the
+   same line with the same WO #, count, bulk item and WO quantity (seq
+   and the rest don't matter). The same WO on another line stays. One copy stays: the one already started (% Complete above 0,
+   the furthest along if more than one), else the first in the file. Rows
+   with no WO # are never duplicates. The import box says how many came
+   out and lists them (WO # and line) before you click Replace. Only the
+   Excel import does this; rows typed in by hand and saved schedules
+   aren't touched. Tested: unit tests in 3 time zones (started copy stays
+   even when it's later, any one field different keeps both, case and
+   spaces ignored, blank WO # kept, same WO on another line kept),
+   typecheck, lint and build; on the test database, a file with 7 rows
+   imported as 5: the 45% copy kept on line 5, the copy on line 9 kept,
+   both 900002 rows (different qty) kept.
+2. **Darker grays on the printed schedule,** so they don't fade when the
+   printer is low on ink. Line boxes: grid lines, the Not scheduled box
+   and next-shift cell, greyed-out rows, "Not Started Yet", "no rate" and
+   the no-work-orders text. The other designs (Clean grid, Striped, Line
+   bands, Modern): their light gray lines and shading, and the title
+   date. Text on the grays stays dark and readable. The app's own screens
+   don't change; the print preview does, since it is the printout. The
+   Column headers fill is a setting (Customize Print Design), so it's
+   left as set. Tested: typecheck, lint and build; print preview checked
+   on the test database (no page errors).
+
+---
 
 ### 2026-12-16: A662 no longer dumping; the Hub's allergen list wins over N
 
