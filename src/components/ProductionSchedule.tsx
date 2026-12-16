@@ -940,11 +940,14 @@ export default function ProductionSchedule({
                 <tbody>
                   {group.rows.map((row, idx) => {
                     const chg = changeoverInto(group.rows, idx);
-                    // A blank or N Allergen box takes the Hub's allergen, for the
-                    // highlight too (a code in the box wins).
+                    // A blank or N Allergen box takes the Hub's allergen (by FG
+                    // item, then bulk item), for the highlight too (a code in
+                    // the box wins).
                     const ownAllergen = row.allergen.trim().toUpperCase();
                     const listedAllergen =
-                      ownAllergen && ownAllergen !== "N" ? "" : (hubAllergen[row.item.trim().toUpperCase()] ?? "");
+                      ownAllergen && ownAllergen !== "N"
+                        ? ""
+                        : (hubAllergen[row.item.trim().toUpperCase()] ?? hubAllergen[row.bulkItem.trim().toUpperCase()] ?? "");
                     const hl = rowHighlightClass(listedAllergen ? { ...row, allergen: listedAllergen } : row);
                     // On an "S1 Count Change" the count that changed is this
                     // row's own Count cell.
@@ -955,6 +958,7 @@ export default function ProductionSchedule({
                     // A blank Cotton, Desiccant or Allergen box shows the Hub's
                     // list (in gray); typing in the box replaces it (N for none).
                     const listed = (key: string) => {
+                      if (key === "allergen") return listedAllergen || undefined;
                       const list =
                         key === "cotton" ? hubCotton : key === "desiccant" ? hubDesiccant : key === "allergen" ? hubAllergen : null;
                       return list?.[row.item.trim().toUpperCase()];
@@ -978,7 +982,7 @@ export default function ProductionSchedule({
                                   c.key === "remarks" && capChange && !row.remarks.trim()
                                     ? "The cap changes here. Prints as \"Cap Change\" unless you type a remark."
                                     : c.key === "allergen" && listedAllergen
-                                      ? `The Hub's allergen list has ${listedAllergen} for this item, so it prints as an allergen${row.allergen.trim() ? " (the list wins over N)" : ""}. Type another code here to change it for this work order.`
+                                      ? `The Hub's allergen list has ${listedAllergen} for this item or its bulk, so it prints as an allergen${row.allergen.trim() ? " (the list wins over N)" : ""}. Type another code here to change it for this work order.`
                                       : listed(c.key) && !String(row[c.key] ?? "").trim()
                                         ? `From the Hub's ${c.key} list: ${listed(c.key)}. Type here to change it for this work order (N for none).`
                                         : undefined

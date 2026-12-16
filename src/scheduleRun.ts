@@ -667,13 +667,14 @@ export function fileLineStatus(status: RunStatus | ""): "Ready" | "PM" | "OT" | 
 // An allergen code that counts ("" for none: blank or N).
 // The work orders with the Hub's allergen filled in where a work order's
 // own Allergen box is empty or N: a code in the box (S, M, ...) wins, but the
-// Hub's list wins over N. For the schedule and printouts; the saved work
-// orders don't change.
+// Hub's list wins over N. The list is looked up by the FG item, then by the
+// bulk item. For the schedule and printouts; the saved work orders don't
+// change.
 export function withListedAllergen(workOrders: WorkOrder[], listed: (item: string) => string | null): WorkOrder[] {
   return workOrders.map((wo) => {
     const own = String(wo.allergen ?? "").trim();
     if (own && own.toUpperCase() !== "N") return wo;
-    const code = (listed(wo.item) ?? "").trim();
+    const code = (listed(wo.item) ?? (wo.bulkItem ? listed(wo.bulkItem) : null) ?? "").trim();
     return code ? { ...wo, allergen: code } : wo;
   });
 }
