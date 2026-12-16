@@ -10,8 +10,9 @@ together.
 
 1. **"Post Planned Maintenance" note from the week plan.** On any line,
    the first shift that runs it after a PM gets a note across the top of
-   its box: "Post Planned Maintenance: provide feedback on any issues that
-   occurred after the PM." That can be the very next shift (PM on 1st,
+   its box: **Post Planned Maintenance** in bold, then smaller, in
+   italics, "Provide feedback on any issues that occurred after the PM."
+   That can be the very next shift (PM on 1st,
    runs 2nd: 2nd gets it) or a later one, skipping shifts where the line
    didn't run (Ready, Not scheduled or blank): PM on 1st, off on 2nd,
    runs on 3rd gets it on 3rd. Later shifts don't. "Runs" means Running,
@@ -22,7 +23,7 @@ together.
    line's note box. Tested: unit tests in 3 time zones (PM right before,
    PM with a gap, ran in between, Ready / Not scheduled in between, plan
    gap, no plan, month change, note order and wording), typecheck, lint
-   and build; on the test database with a seeded week plan, line 5 (PM
+   and build; bold title and smaller italic text checked in the preview; on the test database with a seeded week plan, line 5 (PM
    12/16 1st, off 2nd, running 12/17 3rd) got the note and the panel
    hint, lines 1 and 9 didn't.
 

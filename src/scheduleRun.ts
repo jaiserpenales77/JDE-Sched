@@ -461,7 +461,10 @@ export const PM_PREP_NOTE =
   "Prepare the line for Planned Maintenance at the end of the shift: remove the caps and bottles from the hoppers, and make sure all Zone 1 components are off the line.";
 
 // A line that runs this shift for the first time since a PM (week plan).
-export const POST_PM_NOTE = "Post Planned Maintenance: provide feedback on any issues that occurred after the PM.";
+// Printed with the title in bold and the rest smaller, in italics.
+export const POST_PM_TITLE = "Post Planned Maintenance";
+export const POST_PM_TEXT = "Provide feedback on any issues that occurred after the PM.";
+export const POST_PM_NOTE = `${POST_PM_TITLE}: ${POST_PM_TEXT}`;
 
 // The notes for a line's box: Post PM when it runs this shift for the first
 // time since a PM, PM prep when it runs this shift and next shift is PM /

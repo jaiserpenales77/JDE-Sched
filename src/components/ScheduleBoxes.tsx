@@ -11,6 +11,9 @@ import {
   changeoverMinutes,
   clockText,
   leftText,
+  POST_PM_NOTE,
+  POST_PM_TEXT,
+  POST_PM_TITLE,
   progressText,
   QA_QUALITY_CHECKS,
   QA_WALK_ROUNDS,
@@ -201,7 +204,13 @@ export function ScheduleBoxes({
                   <tr className="sb-line-note" key={`note-${n}`}>
                     <td colSpan={cols.length}>
                       <b className="sb-note-tag">NOTE</b>
-                      {note}
+                      {note === POST_PM_NOTE ? (
+                        <>
+                          <b>{POST_PM_TITLE}</b> <i className="sb-note-sub">{POST_PM_TEXT}</i>
+                        </>
+                      ) : (
+                        note
+                      )}
                     </td>
                   </tr>
                 ))}

@@ -4528,6 +4528,13 @@ td.time-off-is-today {
   font-weight: 600;
   white-space: normal;
 }
+/* The smaller, italic text after a bold note title (Post Planned
+   Maintenance). */
+.sb-note-sub {
+  margin-left: 6px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
 .sb-note-tag {
   display: inline-block;
   margin-right: 9px;
