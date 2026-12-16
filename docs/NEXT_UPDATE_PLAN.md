@@ -21,6 +21,16 @@ together.
    typecheck, lint and build; on the test database, a file with 7 rows
    imported as 5: the 45% copy kept on line 5, the copy on line 9 kept,
    both 900002 rows (different qty) kept.
+2. **Darker grays on the printed schedule,** so they don't fade when the
+   printer is low on ink. Line boxes: grid lines, the Not scheduled box
+   and next-shift cell, greyed-out rows, "Not Started Yet", "no rate" and
+   the no-work-orders text. The other designs (Clean grid, Striped, Line
+   bands, Modern): their light gray lines and shading, and the title
+   date. Text on the grays stays dark and readable. The app's own screens
+   don't change; the print preview does, since it is the printout. The
+   Column headers fill is a setting (Customize Print Design), so it's
+   left as set. Tested: typecheck, lint and build; print preview checked
+   on the test database (no page errors).
 
 ---
 
