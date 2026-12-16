@@ -194,7 +194,7 @@ export function ScheduleBoxes({
                 </tbody>
               )}
               <tbody className={`sb-line sb-st-${cls}${grey ? " sb-grey" : ""}${line.runs ? " sb-scheduled" : ""}`}>
-                {/* The line's notes (automatic PM prep, then the Lines panel's):
+                {/* The line's notes (automatic Post PM and PM prep, then the Lines panel's):
                     across the top of its box, so they read as the line's, not
                     a work order's. */}
                 {line.lineNotes.map((note, n) => (

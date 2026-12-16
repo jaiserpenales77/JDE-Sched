@@ -53,6 +53,15 @@ export function nextPlanShiftKey(key: PlanShiftKey): PlanShiftKey {
   return `${dayKey(new Date(y, m - 1, d + 1))}|3rd`;
 }
 
+// The shift before it: 2nd -> 1st -> 3rd -> the day before's 2nd.
+export function prevPlanShiftKey(key: PlanShiftKey): PlanShiftKey {
+  const [date, shift] = key.split("|") as [string, ShiftKey];
+  if (shift === "2nd") return `${date}|1st`;
+  if (shift === "1st") return `${date}|3rd`;
+  const [y, m, d] = date.split("-").map(Number);
+  return `${dayKey(new Date(y, m - 1, d - 1))}|2nd`;
+}
+
 // "11/11 3rd shift".
 export function planShiftLabel(key: PlanShiftKey): string {
   const [date, shift] = key.split("|");
@@ -249,6 +258,28 @@ export interface LinePlanFor {
   nextCovered: boolean;
   thisShift?: RunStatus;
   nextShift?: RunStatus;
+  // When the line's last shift on the plan before this one was a PM (any
+  // shifts in between not running it: Ready, Not scheduled or blank), that
+  // PM's shift ("12/16 1st shift"). Looks back up to a week, and stops at a
+  // shift the plan doesn't cover.
+  pmBefore?: string;
+}
+
+const RUN_STATUSES_ON: RunStatus[] = ["RUNNING", "PARTIAL SHIFT", "OVERTIME"];
+const LOOK_BACK_SHIFTS = 21;
+
+function pmBefore(plan: WeekPlan | null, key: PlanShiftKey, n: number | null): string | undefined {
+  if (!plan || n === null) return undefined;
+  let k = key;
+  for (let i = 0; i < LOOK_BACK_SHIFTS; i++) {
+    k = prevPlanShiftKey(k);
+    const shift = plan.shifts[k];
+    if (!shift) return undefined;
+    const status = shift[String(n)];
+    if (status === "PM / CLEANING") return planShiftLabel(k);
+    if (status && RUN_STATUSES_ON.includes(status)) return undefined;
+  }
+  return undefined;
 }
 
 export function linePlanFor(plan: WeekPlan | null, key: PlanShiftKey, line: string): LinePlanFor {
@@ -261,5 +292,6 @@ export function linePlanFor(plan: WeekPlan | null, key: PlanShiftKey, line: stri
     nextCovered: !!next,
     thisShift: n !== null ? now?.[String(n)] : undefined,
     nextShift: n !== null ? next?.[String(n)] : undefined,
+    pmBefore: pmBefore(plan, key, n),
   };
 }

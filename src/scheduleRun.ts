@@ -458,11 +458,20 @@ export interface ScheduleLine {
 export const PM_PREP_NOTE =
   "Prepare the line for Planned Maintenance at the end of the shift: remove the caps and bottles from the hoppers, and make sure all Zone 1 components are off the line.";
 
-// The notes for a line's box: PM prep when it runs this shift and next shift
-// is PM / Cleaning, then the typed note.
-export function lineNotesFor(runs: boolean, next: RunStatus | "", typed: string | undefined): string[] {
+// A line that runs this shift for the first time since a PM (week plan).
+export const POST_PM_PREFIX = "Post PM";
+export const postPmNote = (pmShift: string) => `${POST_PM_PREFIX}: first run since the PM on ${pmShift}.`;
+
+// The notes for a line's box: Post PM when it runs this shift for the first
+// time since a PM, PM prep when it runs this shift and next shift is PM /
+// Cleaning, then the typed note.
+export function lineNotesFor(runs: boolean, next: RunStatus | "", typed: string | undefined, pmBefore?: string): string[] {
   const note = String(typed ?? "").replace(/\s+/g, " ").trim();
-  return [...(runs && next === "PM / CLEANING" ? [PM_PREP_NOTE] : []), ...(note ? [note] : [])];
+  return [
+    ...(runs && pmBefore ? [postPmNote(pmBefore)] : []),
+    ...(runs && next === "PM / CLEANING" ? [PM_PREP_NOTE] : []),
+    ...(note ? [note] : []),
+  ];
 }
 
 export interface ScheduleRunInput {
@@ -527,7 +536,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
       thisShift: setup.thisShift && pickCounts(setup, !!plan?.thisCovered, plan) ? setup.thisShift : ("" as LineStatusPick),
       nextShift: setup.nextShift && pickCounts(setup, !!plan?.nextCovered, plan) ? setup.nextShift : ("" as LineStatusPick),
     };
-    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note), auto, picks };
+    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore), auto, picks };
   });
   return { lines, end };
 }

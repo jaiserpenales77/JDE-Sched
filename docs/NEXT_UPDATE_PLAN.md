@@ -8,7 +8,21 @@ together.
 
 ## What's in the next update
 
-Nothing yet.
+1. **"Post PM" note from the week plan.** When a line runs this shift
+   (Running, Partial shift or Overtime) and its last shift on the week
+   plan before this one was a PM, its box gets a note across the top:
+   "Post PM: first run since the PM on 12/16 1st shift." Shifts in
+   between where the line didn't run (Ready, Not scheduled or blank) are
+   skipped over, so PM on 1st, nothing on 2nd, running on 3rd gets the
+   note on 3rd. If the line ran after the PM, no note. It looks back up
+   to a week, and stops at a shift the week plan doesn't cover (no plan,
+   no note). It comes first, before the PM prep note and the typed note,
+   and the Lines panel shows "+ Post PM note" under that line's note box.
+   Tested: unit tests in 3 time zones (PM right before, PM with a gap,
+   ran in between, Ready / Not scheduled in between, plan gap, no plan,
+   month change, note order), typecheck, lint and build; on the test
+   database with a seeded week plan, line 5 (PM 12/16 1st, off 2nd,
+   running 12/17 3rd) got the note, lines 1 and 9 didn't.
 
 ## Running the update
 
