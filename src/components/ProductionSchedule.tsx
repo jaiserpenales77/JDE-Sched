@@ -940,8 +940,11 @@ export default function ProductionSchedule({
                 <tbody>
                   {group.rows.map((row, idx) => {
                     const chg = changeoverInto(group.rows, idx);
-                    // A blank Allergen box takes the Hub's allergen, for the highlight too.
-                    const listedAllergen = row.allergen.trim() ? "" : (hubAllergen[row.item.trim().toUpperCase()] ?? "");
+                    // A blank or N Allergen box takes the Hub's allergen, for the
+                    // highlight too (a code in the box wins).
+                    const ownAllergen = row.allergen.trim().toUpperCase();
+                    const listedAllergen =
+                      ownAllergen && ownAllergen !== "N" ? "" : (hubAllergen[row.item.trim().toUpperCase()] ?? "");
                     const hl = rowHighlightClass(listedAllergen ? { ...row, allergen: listedAllergen } : row);
                     // On an "S1 Count Change" the count that changed is this
                     // row's own Count cell.
@@ -974,9 +977,11 @@ export default function ProductionSchedule({
                                 title={
                                   c.key === "remarks" && capChange && !row.remarks.trim()
                                     ? "The cap changes here. Prints as \"Cap Change\" unless you type a remark."
-                                    : listed(c.key) && !String(row[c.key] ?? "").trim()
-                                      ? `From the Hub's ${c.key} list: ${listed(c.key)}. Type here to change it for this work order (N for none).`
-                                      : undefined
+                                    : c.key === "allergen" && listedAllergen
+                                      ? `The Hub's allergen list has ${listedAllergen} for this item, so it prints as an allergen${row.allergen.trim() ? " (the list wins over N)" : ""}. Type another code here to change it for this work order.`
+                                      : listed(c.key) && !String(row[c.key] ?? "").trim()
+                                        ? `From the Hub's ${c.key} list: ${listed(c.key)}. Type here to change it for this work order (N for none).`
+                                        : undefined
                                 }
                                 value={(row[c.key] ?? "") as string | number}
                                 onChange={(e) =>

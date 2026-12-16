@@ -19,6 +19,19 @@ together.
    **How to check it:** a work order on A662 (like 23251) prints with no
    Dumping highlight and no Dumping changeover note; one on A624 still has
    both.
+2. **The Hub's allergen list wins over N.** A work order whose Allergen
+   box says **N** is still an allergen when the Hub's allergen list
+   (Stored Data) has its FG item: it takes the list's code, the allergen
+   highlight, the A column and the allergen changeover/QA lines. A code in
+   the box (S, M, ...) still wins over the list, and a blank box still
+   takes the list's code. Hovering the box in the table says the list
+   wins. (Before, N meant none whatever the list said.) Tested: unit tests
+   in 3 time zones (S kept; N or n with a listed item takes the list's
+   code and highlight; N with an unlisted item stays none; blank takes
+   the list; saved work orders unchanged), typecheck, lint and build.
+   **Job Instruction:** no change.
+   **How to check it:** an item on the Hub's allergen list with N in its
+   Allergen box prints highlighted as an allergen, with the list's code.
 
 ---
 
