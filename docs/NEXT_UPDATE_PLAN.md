@@ -8,7 +8,14 @@ together.
 
 ## What's in the next update
 
-Nothing yet.
+1. **Import week plan looks like a button.** A supervisor didn't know it
+   was one, so the week plan wasn't being updated. It's now a big solid
+   blue button with bold text, a raised edge, a darker hover, a pressed
+   look when clicked and a focus ring; it says "Importing…" while it
+   reads the file. Same place (Lines panel), same label, same steps.
+   Tested: typecheck, lint and build; on the test database, light and
+   dark mode screenshots, and a click still opens the file picker (no
+   page errors).
 
 ## Running the update
 

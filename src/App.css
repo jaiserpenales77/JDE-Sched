@@ -5032,6 +5032,29 @@ table.run-lines {
   border-radius: 8px;
   background: var(--panel-2);
 }
+/* A big, solid button so it reads as one: raised, darker when hovered,
+   pressed in when clicked, with a clear focus ring. */
+.btn.run-plan-btn {
+  padding: 9px 18px;
+  border-width: 2px;
+  border-color: var(--accent-dark);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--accent-dark), 0 3px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.06s, box-shadow 0.06s, background 0.12s;
+}
+.btn.run-plan-btn:hover {
+  background: var(--accent-dark);
+}
+.btn.run-plan-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--accent-dark), 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.btn.run-plan-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
 .run-plan-state {
   font-size: 0.9em;
   opacity: 0.85;

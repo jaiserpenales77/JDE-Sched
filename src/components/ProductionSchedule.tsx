@@ -383,8 +383,8 @@ function LinesPanel({
         Schedule as of is today, the printout shows a red CHECK in place of its summary.
       </p>
       <div className="run-plan">
-        <button className="btn" disabled={importing} onClick={() => planInput.current?.click()}>
-          📅 Import week plan
+        <button className="btn primary run-plan-btn" disabled={importing} onClick={() => planInput.current?.click()}>
+          {importing ? "Importing…" : "📅 Import week plan"}
         </button>
         <input
           ref={planInput}
