@@ -13,7 +13,7 @@ The original workbook had three jobs, now one tab each in the app:
 - **Production Schedule** — work orders per production line. % Actual
   Complete, Bottles Remaining, and the changeover code (S1 / S1 Count
   Change / S3 / S4) are calculated automatically, same formulas as the
-  spreadsheet. Allergen, "oil" product, and bulk-item (A662/A624) rows are
+  spreadsheet. Allergen, "oil" product, and bulk-item (A624) rows are
   highlighted automatically, and rows stay grouped by line as you add or
   reorder them — no more running "Add Line Dividers" by hand.
 - **Line Assignments** — a daily shift/crew board (who's running which

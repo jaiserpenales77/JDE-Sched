@@ -192,7 +192,7 @@ export function isOilRow(wo: WorkOrder): boolean {
 }
 
 export function isBulkHighlightRow(wo: WorkOrder): boolean {
-  return wo.bulkItem === "A662" || wo.bulkItem === "A624";
+  return wo.bulkItem === "A624";
 }
 
 // Highlight priority per the original workbook's legend: allergen > oil > bulk item.

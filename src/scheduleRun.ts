@@ -370,7 +370,7 @@ export function isInternational(wo: WorkOrder, marked?: boolean | null): boolean
 }
 
 export function isDumping(wo: WorkOrder): boolean {
-  return wo.bulkItem === "A662" || wo.bulkItem === "A624";
+  return wo.bulkItem === "A624";
 }
 
 // What the changeover into rows[i] changes from the work order before it:

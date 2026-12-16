@@ -794,7 +794,7 @@ export default function ProductionSchedule({
       <div className="legend">
         <span className="swatch" style={{ background: "#f8cbad" }} /> Allergen (not "N") &nbsp;
         <span className="swatch" style={{ background: "#fff2cc" }} /> Oily product &nbsp;
-        <span className="swatch" style={{ background: "#bdd7ee" }} /> Bulk item A662 / A624
+        <span className="swatch" style={{ background: "#bdd7ee" }} /> Bulk item A624
         <br />
         Line status (pick it in Lines):{" "}
         {RUN_STATUSES.map((st) => (

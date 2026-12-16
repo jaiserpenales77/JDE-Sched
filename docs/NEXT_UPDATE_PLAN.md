@@ -8,7 +8,17 @@ together.
 
 ## What's in the next update
 
-Nothing yet.
+1. **Bulk A662 is no longer dumping; only A624 is.** A work order with
+   bulk item A662 no longer gets the light blue Dumping highlight, the
+   "Dumping" changeover note or the QA list's Dumping line. A624 works as
+   before. The legend above the table says "Bulk item A624". (Asked for
+   item 23251, which runs on A662.) Tested: unit tests in 3 time zones
+   (A662 not dumping, no highlight, no note; A624 still all three),
+   typecheck, lint and build.
+   **Job Instruction:** no change (it doesn't name the bulk items).
+   **How to check it:** a work order on A662 (like 23251) prints with no
+   Dumping highlight and no Dumping changeover note; one on A624 still has
+   both.
 
 ---
 
