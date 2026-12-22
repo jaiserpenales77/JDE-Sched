@@ -432,6 +432,10 @@ export interface ScheduleRow {
   cotton: string;
   // Its desiccant, the same way: its own DES box, else the Hub's list.
   desiccant: string;
+  // Started (% Complete above 0) while a work order before it on the line
+  // isn't done: it stays in Seq order, shows its progress, and the line gets
+  // a note.
+  startedOutOfSeq: boolean;
 }
 
 export interface ScheduleLine {
@@ -460,18 +464,37 @@ export interface ScheduleLine {
 export const PM_PREP_NOTE =
   "Prepare the line for Planned Maintenance at the end of the shift: remove the caps and bottles from the hoppers, and make sure all Zone 1 components are off the line.";
 
+// A work order started while one before it on its line isn't done.
+export const outOfSeqNote = (wo: string) =>
+  `Work order ${wo} started out of sequence. Please follow up with your Supervisor for info.`;
+
+// Whether the work order at idx has started (% Complete above 0) while one
+// before it on the line isn't finished (under 100%).
+export function startedOutOfSeq(rows: WorkOrder[], idx: number): boolean {
+  const pct = (wo: WorkOrder) => (wo.percentComplete === "" ? 0 : Number(wo.percentComplete) || 0);
+  return idx > 0 && pct(rows[idx]) > 0 && rows.slice(0, idx).some((wo) => pct(wo) < 100);
+}
+
 // A line that runs this shift for the first time since a PM (week plan).
 // Printed with the title in bold and the rest smaller, in italics.
 export const POST_PM_TITLE = "Post Planned Maintenance";
 export const POST_PM_TEXT = "Provide feedback on any issues that occurred after the PM.";
 export const POST_PM_NOTE = `${POST_PM_TITLE}: ${POST_PM_TEXT}`;
 
-// The notes for a line's box: Post PM when it runs this shift for the first
-// time since a PM, PM prep when it runs this shift and next shift is PM /
-// Cleaning, then the typed note.
-export function lineNotesFor(runs: boolean, next: RunStatus | "", typed: string | undefined, pmBefore?: string): string[] {
+// The notes for a line's box: a work order started out of sequence (any
+// status), Post PM when it runs this shift for the first time since a PM, PM
+// prep when it runs this shift and next shift is PM / Cleaning, then the typed
+// note.
+export function lineNotesFor(
+  runs: boolean,
+  next: RunStatus | "",
+  typed: string | undefined,
+  pmBefore?: string,
+  outOfSeqWos: string[] = [],
+): string[] {
   const note = String(typed ?? "").replace(/\s+/g, " ").trim();
   return [
+    ...outOfSeqWos.map((wo) => outOfSeqNote(wo)),
     ...(runs && pmBefore ? [POST_PM_NOTE] : []),
     ...(runs && next === "PM / CLEANING" ? [PM_PREP_NOTE] : []),
     ...(note ? [note] : []),
@@ -527,6 +550,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
             : "",
         cotton: cottonOf(wo, input.cottonListed?.(wo.item) ?? null),
         desiccant: desiccantOf(wo, input.desiccantListed?.(wo.item) ?? null),
+        startedOutOfSeq: startedOutOfSeq(rows, i),
       };
     });
     const next = nextShiftStatus(setup, plan);
@@ -540,7 +564,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
       thisShift: setup.thisShift && pickCounts(setup, !!plan?.thisCovered, plan) ? setup.thisShift : ("" as LineStatusPick),
       nextShift: setup.nextShift && pickCounts(setup, !!plan?.nextCovered, plan) ? setup.nextShift : ("" as LineStatusPick),
     };
-    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore), postPmAfter: plan?.pmBefore ?? "", auto, picks };
+    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`)), postPmAfter: plan?.pmBefore ?? "", auto, picks };
   });
   return { lines, end };
 }

@@ -24,7 +24,7 @@ import {
   formatClock,
   parseClock,
 } from "../scheduleLogic";
-import { asOfNow, defaultLineSetup, LINE_NOTE_MAX, lineKey, lineNumber, PM_PREP_NOTE, POST_PM_NOTE, whenText } from "../scheduleRun";
+import { asOfNow, defaultLineSetup, LINE_NOTE_MAX, lineKey, lineNumber, outOfSeqNote, PM_PREP_NOTE, POST_PM_NOTE, whenText } from "../scheduleRun";
 import { compareKeys, planShiftLabel } from "../linePlan";
 import type { WeekPlan } from "../linePlan";
 import type { ScheduleLine } from "../scheduleRun";
@@ -518,6 +518,13 @@ function LinesPanel({
                       value={line.setup.note}
                       onCommit={(v) => update([line], () => ({ note: v.replace(/\s+/g, " ").trim() }))}
                     />
+                    {line.rows
+                      .filter((r) => r.startedOutOfSeq)
+                      .map((r) => (
+                        <span key={r.wo.id} className="run-note-auto" title={outOfSeqNote(r.wo.wo)}>
+                          + Out of sequence note (WO {r.wo.wo} started)
+                        </span>
+                      ))}
                     {line.lineNotes.includes(POST_PM_NOTE) && (
                       <span className="run-note-auto" title={POST_PM_NOTE}>
                         + Post Planned Maintenance note (PM on {line.postPmAfter})

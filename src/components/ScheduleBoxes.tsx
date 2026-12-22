@@ -232,7 +232,7 @@ export function ScheduleBoxes({
                     allergen: wo.allergen,
                     desiccant: r.desiccant,
                     woQuantity: typeof wo.woQuantity === "number" ? wo.woQuantity.toLocaleString("en-US") : wo.woQuantity,
-                    progress: r.first ? (
+                    progress: r.first || r.startedOutOfSeq ? (
                       <span className={wo.percentComplete ? "sb-progress" : "sb-not-started"}>{progressText(wo)}</span>
                     ) : r.code ? (
                       <span className={`sb-co sb-co-${CODE_CLASS[r.code]}`}>
@@ -242,7 +242,7 @@ export function ScheduleBoxes({
                     ) : (
                       "—"
                     ),
-                    left: r.first ? (
+                    left: r.first || r.startedOutOfSeq ? (
                       <span className={wo.percentComplete ? "sb-left" : "sb-left sb-not-started"}>{leftText(left)}</span>
                     ) : co !== null ? (
                       <span className={`sb-co sb-co-${CODE_CLASS[r.code]}`}>{co} min</span>
