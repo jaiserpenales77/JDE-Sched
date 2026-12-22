@@ -8,24 +8,7 @@ together.
 
 ## What's in the next update
 
-1. **Work order started out of sequence.** When a work order has started
-   (% Complete above 0) while one before it on its line isn't done (under
-   100%), the line keeps its Seq order, but on the printout that work
-   order shows its progress bar and bottles left (where its changeover
-   would be), and the line gets a note across the top: "Work order
-   2688007 started out of sequence. Please follow up with your Supervisor
-   for info." The note shows whatever the line's status, before the other
-   notes; the Lines panel shows "+ Out of sequence note (WO ... started)".
-   Estimated times don't change (still in Seq order, with the
-   changeover). Found on 3rd shift's Line 12 (12/22): 2688007 was 8.4%
-   done behind 2690575, not started, and the printout showed "MAJOR · S3"
-   instead of its progress. Tested: unit tests in 3 time zones (started
-   behind a not-started one, first started, after a finished one, two
-   started, blank %, note wording and order, Seq order kept), typecheck,
-   lint and build; on a local test database loaded with a copy of 3rd
-   shift's data, Line 12 shows the note, 2688007's 8% and 62.8k left, and
-   the same times as before (no page errors, nothing sent to the live
-   database).
+Nothing yet.
 
 ## Running the update
 
@@ -52,6 +35,27 @@ once it's live.
 ---
 
 ## Released
+
+### 2026-12-22: Work order started out of sequence
+
+1. **Work order started out of sequence.** When a work order has started
+   (% Complete above 0) while one before it on its line isn't done (under
+   100%), the line keeps its Seq order, but on the printout that work
+   order shows its progress bar and bottles left (where its changeover
+   would be), and the line gets a note across the top: "Work order
+   2688007 started out of sequence. Please follow up with your Supervisor
+   for info." The note shows whatever the line's status, before the other
+   notes; the Lines panel shows "+ Out of sequence note (WO ... started)".
+   Estimated times don't change (still in Seq order, with the
+   changeover). Found on 3rd shift's Line 12 (12/22): 2688007 was 8.4%
+   done behind 2690575, not started, and the printout showed "MAJOR · S3"
+   instead of its progress. Tested: unit tests in 3 time zones (started
+   behind a not-started one, first started, after a finished one, two
+   started, blank %, note wording and order, Seq order kept), typecheck,
+   lint and build; on a local test database loaded with a copy of 3rd
+   shift's data, Line 12 shows the note, 2688007's 8% and 62.8k left, and
+   the same times as before (no page errors, nothing sent to the live
+   database).
 
 ### 2026-12-16: Post Planned Maintenance note
 
