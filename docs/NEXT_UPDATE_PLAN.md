@@ -36,6 +36,21 @@ once it's live.
 
 ## Released
 
+### 2026-12-28: Longer daily quotes
+
+1. **Longer daily quotes.** The 60 built-in quotes are now encouraging
+   lines of one or two full sentences each (80 to 119 characters), not
+   only about work, in place of the short ones. Same rotation (one per
+   calendar day, the same on every shift). Saved boards aren't changed.
+   Tested: unit tests in 3 time zones (60 quotes, unique, each a full
+   sentence, 70 to 130 characters, rotation), typecheck, lint and build;
+   on a local test database with a copy of 3rd shift's 12/28 board (Daily
+   quote on), every quote fits the Shift Note box on the printout at 20.8
+   to 21.9px with nothing cut off, and 12/28 shows "Every big
+   accomplishment starts with the decision to try. Give today your honest
+   effort and be proud of it." (no page errors, nothing sent to the live
+   database).
+
 ### 2026-12-28: Daily quote in a comment box; comment text fits
 
 1. **Daily quote in a comment box; comment text fits its box.** Each
