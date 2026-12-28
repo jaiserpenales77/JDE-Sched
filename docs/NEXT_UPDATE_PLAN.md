@@ -8,16 +8,7 @@ together.
 
 ## What's in the next update
 
-1. **A662 counts as dumping again.** The 12/16 change is undone: bulk
-   items A662 and A624 both get the Dumping highlight and the Dumping
-   changeover note, and the legend says "Bulk item A662 / A624" again.
-   Everything else stays (the running work order fix, the allergen list,
-   the daily quote). Saved boards aren't changed. Tested: unit tests in 3
-   time zones (A662 and A624 dumping, highlighted, Dumping note), typecheck,
-   lint and build; on the test database, an A662 row and an A624 row both
-   get the Dumping highlight and the legend reads "Bulk item A662 / A624"
-   (no page errors, nothing sent to the live database). The test database
-   has no line rates, so its changeover notes weren't shown for either.
+Nothing yet.
 
 ## Running the update
 
@@ -44,6 +35,19 @@ once it's live.
 ---
 
 ## Released
+
+### 2026-12-28: A662 counts as dumping again
+
+1. **A662 counts as dumping again.** The 12/16 change is undone: bulk
+   items A662 and A624 both get the Dumping highlight and the Dumping
+   changeover note, and the legend says "Bulk item A662 / A624" again.
+   Everything else stays (the running work order fix, the allergen list,
+   the daily quote). Saved boards aren't changed. Tested: unit tests in 3
+   time zones (A662 and A624 dumping, highlighted, Dumping note), typecheck,
+   lint and build; on the test database, an A662 row and an A624 row both
+   get the Dumping highlight and the legend reads "Bulk item A662 / A624"
+   (no page errors, nothing sent to the live database). The test database
+   has no line rates, so its changeover notes weren't shown for either.
 
 ### 2026-12-28: Times start at the work order that's running
 
