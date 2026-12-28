@@ -12,7 +12,7 @@ together.
    started out of sequence and every one before it is either not started
    or finished, the line's times start there: from Schedule as of, its
    bottles left, with no changeover into it (the one before it didn't
-   run). The skipped work orders show "not run" and no time; no
+   run). The skipped work orders show "Skipped" and no time; no
    changeover, cap or count change is marked into the running one, and
    no changeover notes come from them. "Running WO done" in the Lines
    panel and "Next" in the summary use the running one. Lines in

@@ -274,9 +274,9 @@ export interface RowEstimate {
   // When the work order should be done (the line changes over then), or null.
   done: Date | null;
   // "no rate" / "no qty" / "—" when there's no time; "" on lines that don't run.
-  // "not run": skipped, a work order after it is the one running (see
+  // "Skipped": not run, a work order after it is the one running (see
   // runningIndex).
-  missing: "" | "no rate" | "no qty" | "—" | "not run";
+  missing: "" | "no rate" | "no qty" | "—" | "Skipped";
 }
 
 // The estimated times down one line (rows in Seq order), starting at the
@@ -297,7 +297,7 @@ export function estimateLine(
   let stopped = false;
   return rows.map((wo, i) => {
     // Before the running work order: skipped, no time.
-    if (i < start) return { done: null, missing: "not run" };
+    if (i < start) return { done: null, missing: "Skipped" };
     const bottles = bottlesToMake(wo);
     const rate = rateOf(wo);
     if (!rate || !(rate > 0) || bottles === null) {
