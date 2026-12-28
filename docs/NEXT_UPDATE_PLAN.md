@@ -36,6 +36,28 @@ once it's live.
 
 ## Released
 
+### 2026-12-28: Daily quote in a comment box; comment text fits
+
+1. **Daily quote in a comment box; comment text fits its box.** Each
+   comment box on Line Assignments has a **Daily quote** switch. On, the
+   box shows a short, work-friendly quote from a built-in list of 60, one
+   per calendar day (the board's date), so every shift's board that day
+   shows the same one and the next day shows the next. Typing in the box
+   turns it off and uses your own message. The switch carries to the next
+   day's board when a board is copied. On the free-form printout, a
+   comment's text now shrinks to fit its box (never above its own font
+   size), so nothing is cut off: on 3rd shift's 12/28 board, the Shift
+   Note (bold 24px, "REMINDER: Do your best ...") ran 4px past the bottom
+   at the printed size and now prints at about 20px and fits. Nothing is
+   changed in saved boards: the switch is off until someone ticks it.
+   Tested: unit tests in 3 time zones (one quote a day, next day the
+   next, starts over, bad date, quotes unique and short, own text vs
+   quote, fit sizes), typecheck, lint and build; on a local test database
+   with a copy of 3rd shift's board, the printout's box fits today's text
+   and all 60 quotes (20.8 to 24px), the old 24px cut-off reproduced, and
+   the switch, typing your own message and the printout work (no page
+   errors, nothing sent to the live database).
+
 ### 2026-12-22: Work order started out of sequence
 
 1. **Work order started out of sequence.** When a work order has started

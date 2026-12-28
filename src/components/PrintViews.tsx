@@ -12,6 +12,7 @@ import type {
   WorkOrder,
 } from "../types";
 import { EXTRA_KIND_LABELS } from "../types";
+import { boxFitCqw, commentText, fitFontCqw } from "../dailyQuote";
 import { defaultSchedulePrintSettings } from "../seedData";
 import {
   groupByLine,
@@ -885,12 +886,25 @@ export function RoomBoxContent({
 // A free-standing note box - fully self-styled (font, colors, border), so
 // unlike LineBoxContent/RoomBoxContent it ignores the shared print
 // settings entirely and just renders the comment's own appearance.
-export function CommentBoxContent({ comment }: { comment: CommentBox }) {
+// `date` is the board's ("YYYY-MM-DD"), for the daily quote. On the
+// free-form page `fit` is the box's size in cqw (hundredths of the page's
+// width): the text then shrinks to fit the box when it's too long for it.
+export function CommentBoxContent({
+  comment,
+  date,
+  fit,
+}: {
+  comment: CommentBox;
+  date: string;
+  fit?: { width: number; height: number };
+}) {
+  const text = commentText(comment, date);
+  const fitted = fit ? fitFontCqw(text, fit.width, fit.height, comment.bold) : null;
   return (
     <div
-      className="print-comment-box"
+      className={`print-comment-box${comment.dailyQuote ? " print-comment-quote" : ""}`}
       style={{
-        fontSize: comment.fontSize,
+        fontSize: fitted !== null ? `min(${comment.fontSize}px, ${fitted}cqw)` : comment.fontSize,
         fontFamily: comment.fontFamily,
         color: comment.fontColor,
         backgroundColor: comment.backgroundColor,
@@ -902,7 +916,7 @@ export function CommentBoxContent({ comment }: { comment: CommentBox }) {
         textAlign: comment.textAlign,
       }}
     >
-      {comment.text}
+      {text}
     </div>
   );
 }
@@ -995,7 +1009,7 @@ export function PrintAssignments({ board, employees, settings }: PrintAssignment
                 key={comment.id}
                 style={{ left: `${rect.x}%`, top: `${rect.y}%`, width: `${rect.width}%`, height: `${rect.height}%` }}
               >
-                <CommentBoxContent comment={comment} />
+                <CommentBoxContent comment={comment} date={board.date} fit={boxFitCqw(rect, settings.orientation)} />
               </div>
             );
           })}
@@ -1025,7 +1039,7 @@ export function PrintAssignments({ board, employees, settings }: PrintAssignment
           {printedComments.length > 0 && (
             <div className="print-assign-comments-row">
               {printedComments.map((comment) => (
-                <CommentBoxContent comment={comment} key={comment.id} />
+                <CommentBoxContent comment={comment} date={board.date} key={comment.id} />
               ))}
             </div>
           )}

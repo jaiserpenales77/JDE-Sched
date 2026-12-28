@@ -169,6 +169,9 @@ export interface CommentBox {
   italic: boolean;
   textAlign: "left" | "center" | "right";
   includeInPrint: boolean;
+  // Shows the day's quote (dailyQuote.ts) instead of `text`; typing in the
+  // box turns it off.
+  dailyQuote?: boolean;
 }
 
 export interface DailyBoard {

@@ -20,6 +20,7 @@ import UnassignedPanel from "./UnassignedPanel";
 import PageEditor from "./PageEditor";
 import type { PageSelection } from "./PageEditor";
 import PersonPicker from "./PersonPicker";
+import { commentText } from "../dailyQuote";
 import PrintDesignSettings from "./PrintDesignSettings";
 import { buildRoleMap, nameKey, roleCategory, roleOf } from "../printLayout";
 import {
@@ -993,11 +994,12 @@ export default function LineAssignments({
             <h2>{comment.title || "Comment"}</h2>
             {close}
           </div>
+          <DailyQuoteToggle comment={comment} onChange={(patch) => updateComment(comment.id, patch)} />
           <textarea
             className="inspector-textarea"
             rows={4}
-            value={comment.text}
-            onChange={(e) => updateComment(comment.id, { text: e.target.value })}
+            value={commentText(comment, board.date)}
+            onChange={(e) => updateComment(comment.id, { text: e.target.value, dailyQuote: false })}
           />
           <label className="print-design-checkbox">
             <input
@@ -1270,12 +1272,13 @@ export default function LineAssignments({
                     </button>
                   </div>
 
+                  <DailyQuoteToggle comment={comment} onChange={(patch) => updateComment(comment.id, patch)} />
                   <textarea
                     className="comment-text-input"
                     rows={3}
                     placeholder="Comment text…"
-                    value={comment.text}
-                    onChange={(e) => updateComment(comment.id, { text: e.target.value })}
+                    value={commentText(comment, board.date)}
+                    onChange={(e) => updateComment(comment.id, { text: e.target.value, dailyQuote: false })}
                   />
 
                   <div className="comment-controls">
@@ -1389,7 +1392,7 @@ export default function LineAssignments({
                       textAlign: comment.textAlign,
                     }}
                   >
-                    {comment.text || "Preview text…"}
+                    {commentText(comment, board.date) || "Preview text…"}
                   </div>
                 </div>
               ))}
@@ -1401,5 +1404,20 @@ export default function LineAssignments({
         </>
       )}
     </div>
+  );
+}
+
+// A comment box's Daily quote switch: on, the box shows the day's quote
+// (a new one each day, the same on every shift); typing your own message in
+// the box turns it off, and the message typed before comes back.
+function DailyQuoteToggle({ comment, onChange }: { comment: CommentBox; onChange: (patch: Partial<CommentBox>) => void }) {
+  return (
+    <label
+      className="print-design-checkbox comment-quote-toggle"
+      title="Shows a new inspiring quote each day, the same on every shift. Type in the box below to use your own message instead."
+    >
+      <input type="checkbox" checked={!!comment.dailyQuote} onChange={(e) => onChange({ dailyQuote: e.target.checked })} />
+      Daily quote <span className="comment-quote-hint">(new each day)</span>
+    </label>
   );
 }

@@ -1631,6 +1631,8 @@ tr.print-line-spacer td {
 .print-layout-canvas {
   position: relative;
   width: 100%;
+  /* So a comment box's text can be sized to the page (cqw) to fit its box. */
+  container-type: inline-size;
   margin-top: 8px;
   font-family: Calibri, Arial, sans-serif;
   color: #000;
@@ -3480,6 +3482,14 @@ tr.print-line-spacer td {
   overflow: hidden;
 }
 
+.comment-quote-toggle {
+  margin: 4px 0 6px;
+  font-size: 13px;
+}
+.comment-quote-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
 .print-assign-comments-row {
   display: flex;
   flex-direction: column;

@@ -42,6 +42,7 @@ import {
 } from "../assignmentLogic";
 import type { SlotCoverage } from "../assignmentLogic";
 import { CommentBoxContent, ExtraBubbles, ExtraDivider, ExtraParts, TallyRow } from "./PrintViews";
+import { boxFitCqw } from "../dailyQuote";
 import PersonPicker from "./PersonPicker";
 import type { ChipWarning, NameStatus } from "./NameMultiSelect";
 
@@ -455,7 +456,14 @@ export default function PageEditor({
                 board.lineSlots.length + printedRooms.length + i,
                 boxClasses("print-comment-col-absolute", comment.id, "comment"),
                 select({ kind: "comment", id: comment.id }),
-                <CommentBoxContent comment={comment} />,
+                <CommentBoxContent
+                  comment={comment}
+                  date={board.date}
+                  fit={boxFitCqw(
+                    resolveBoxLayout(layoutKeys[board.lineSlots.length + printedRooms.length + i], board.lineSlots.length + printedRooms.length + i, settings.boxLayouts),
+                    settings.orientation,
+                  )}
+                />,
               ),
             )}
           </div>
@@ -497,7 +505,7 @@ export default function PageEditor({
                     className={boxClasses("page-comment", comment.id, "comment")}
                     onClick={select({ kind: "comment", id: comment.id })}
                   >
-                    <CommentBoxContent comment={comment} />
+                    <CommentBoxContent comment={comment} date={board.date} />
                   </div>
                 ))}
               </div>
