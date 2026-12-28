@@ -8,22 +8,7 @@ together.
 
 ## What's in the next update
 
-1. **Times start at the work order that's running.** When a work order
-   started out of sequence and every one before it is either not started
-   or finished, the line's times start there: from Schedule as of, its
-   bottles left, with no changeover into it (the one before it didn't
-   run). The skipped work orders show "Skipped" and no time; no
-   changeover, cap or count change is marked into the running one, and
-   no changeover notes come from them. "Running WO done" in the Lines
-   panel and "Next" in the summary use the running one. Lines in
-   sequence are timed as before. Found on 3rd shift's Line 12 (12/28):
-   Postnatal (2690575) not started, Multi for Him (2689766) 36% done; with
-   the line Running, Multi for Him now ends 12/28 6:00 AM instead of
-   after Postnatal and a 40 min changeover. Saved boards aren't changed.
-   Tested: unit tests in 3 time zones, typecheck, lint and build; on a
-   local test database with a copy of 3rd shift's board (Line 12 set to
-   Running there only), the printout and Lines panel show the times
-   above (no page errors, nothing sent to the live database).
+Nothing yet.
 
 ## Running the update
 
@@ -50,6 +35,25 @@ once it's live.
 ---
 
 ## Released
+
+### 2026-12-28: Times start at the work order that's running
+
+1. **Times start at the work order that's running.** When a work order
+   started out of sequence and every one before it is either not started
+   or finished, the line's times start there: from Schedule as of, its
+   bottles left, with no changeover into it (the one before it didn't
+   run). The skipped work orders show "Skipped" and no time; no
+   changeover, cap or count change is marked into the running one, and
+   no changeover notes come from them. "Running WO done" in the Lines
+   panel and "Next" in the summary use the running one. Lines in
+   sequence are timed as before. Found on 3rd shift's Line 12 (12/28):
+   Postnatal (2690575) not started, Multi for Him (2689766) 36% done; with
+   the line Running, Multi for Him now ends 12/28 6:00 AM instead of
+   after Postnatal and a 40 min changeover. Saved boards aren't changed.
+   Tested: unit tests in 3 time zones, typecheck, lint and build; on a
+   local test database with a copy of 3rd shift's board (Line 12 set to
+   Running there only), the printout and Lines panel show the times
+   above (no page errors, nothing sent to the live database).
 
 ### 2026-12-28: "REMINDER:" before the daily quote
 
