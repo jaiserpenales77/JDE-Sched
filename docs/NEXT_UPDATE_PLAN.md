@@ -36,6 +36,18 @@ once it's live.
 
 ## Released
 
+### 2026-12-28: "REMINDER:" before the daily quote
+
+1. **"REMINDER:" before the daily quote.** A Daily quote box now reads
+   "REMINDER: " and then the day's quote, on the same line, as the 3rd
+   shift box did before ("REMINDER: Do your best ..."). On its own line it
+   made the longest quotes print at about 14px; on the same line they
+   print as big as before. Saved boards aren't changed. Tested: unit tests
+   in 3 time zones, typecheck, lint and build; on a local test database
+   with a copy of 3rd shift's 12/28 board, every quote with "REMINDER:"
+   fits the Shift Note box on the printout at 20.8px, nothing cut off (no
+   page errors, nothing sent to the live database).
+
 ### 2026-12-28: Longer daily quotes
 
 1. **Longer daily quotes.** The 60 built-in quotes are now encouraging

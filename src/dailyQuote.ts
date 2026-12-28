@@ -82,10 +82,14 @@ export function quoteForDate(date: string): string {
   return DAILY_QUOTES[((dayNumber(date) % n) + n) % n];
 }
 
-// What a comment box shows: today's quote when it's set to Daily quote,
-// else its own text.
+// A Daily quote box starts with this, then the day's quote on the same line
+// ("REMINDER: Do your best ..."), which keeps it big enough to read.
+export const DAILY_QUOTE_LABEL = "REMINDER:";
+
+// What a comment box shows: "REMINDER:" and today's quote when it's set to
+// Daily quote, else its own text.
 export function commentText(comment: CommentBox, date: string): string {
-  return comment.dailyQuote ? quoteForDate(date) : comment.text;
+  return comment.dailyQuote ? `${DAILY_QUOTE_LABEL} ${quoteForDate(date)}` : comment.text;
 }
 
 // The largest font size (in cqw: hundredths of the page canvas's width) at
