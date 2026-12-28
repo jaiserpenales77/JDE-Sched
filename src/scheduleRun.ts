@@ -274,11 +274,14 @@ export interface RowEstimate {
   // When the work order should be done (the line changes over then), or null.
   done: Date | null;
   // "no rate" / "no qty" / "—" when there's no time; "" on lines that don't run.
-  missing: "" | "no rate" | "no qty" | "—";
+  // "not run": skipped, a work order after it is the one running (see
+  // runningIndex).
+  missing: "" | "no rate" | "no qty" | "—" | "not run";
 }
 
-// The estimated times down one line (rows in Seq order): from Schedule as
-// of, each work order's changeover and then its bottles at the line's
+// The estimated times down one line (rows in Seq order), starting at the
+// running work order (`start`, see runningIndex): from Schedule as of, each
+// work order's changeover and then its bottles at the line's
 // bottles per hour x the line efficiency. A row with no rate or quantity
 // stops the times below it.
 export function estimateLine(
@@ -288,10 +291,13 @@ export function estimateLine(
   breaks: boolean,
   clock: ShiftClock,
   settings: ScheduleRunSettings,
+  start = 0,
 ): RowEstimate[] {
   let hours = 0;
   let stopped = false;
   return rows.map((wo, i) => {
+    // Before the running work order: skipped, no time.
+    if (i < start) return { done: null, missing: "not run" };
     const bottles = bottlesToMake(wo);
     const rate = rateOf(wo);
     if (!rate || !(rate > 0) || bottles === null) {
@@ -300,7 +306,7 @@ export function estimateLine(
     }
     // A row below one with no time can't have one either.
     if (stopped) return { done: null, missing: "—" };
-    const co = i > 0 ? (changeoverMinutes(changeoverInto(rows, i), settings) ?? 0) : 0;
+    const co = i > start ? (changeoverMinutes(changeoverInto(rows, i), settings) ?? 0) : 0;
     hours += co / 60 + bottles / (rate * settings.efficiency);
     return { done: addRunHours(asOf, hours, breaks, clock, settings), missing: "" };
   });
@@ -451,6 +457,8 @@ export interface ScheduleLine {
   lineNotes: string[];
   // The PM's shift ("12/16 1st shift") when this is the line's first run since it, else "".
   postPmAfter: string;
+  // The row the line is on (see runningIndex): its times start there.
+  runningIndex: number;
   // The statuses it would have with nothing picked (the week plan's, else
   // the file's tags), for the Lines panel's dashed "automatic" outline, and
   // whether they come from the week plan.
@@ -473,6 +481,16 @@ export const outOfSeqNote = (wo: string) =>
 export function startedOutOfSeq(rows: WorkOrder[], idx: number): boolean {
   const pct = (wo: WorkOrder) => (wo.percentComplete === "" ? 0 : Number(wo.percentComplete) || 0);
   return idx > 0 && pct(rows[idx]) > 0 && rows.slice(0, idx).some((wo) => pct(wo) < 100);
+}
+
+// The work order a line is on: one started out of sequence when every one
+// before it is either not started (skipped) or finished; else the first.
+// The times start there, with no changeover into it.
+export function runningIndex(rows: WorkOrder[]): number {
+  const pct = (wo: WorkOrder) => (wo.percentComplete === "" ? 0 : Number(wo.percentComplete) || 0);
+  const i = rows.findIndex((_, k) => startedOutOfSeq(rows, k));
+  if (i <= 0) return 0;
+  return rows.slice(0, i).every((wo) => pct(wo) === 0 || pct(wo) >= 100) ? i : 0;
 }
 
 // A line that runs this shift for the first time since a PM (week plan).
@@ -528,19 +546,22 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
     const plan = input.planFor?.(line);
     const status = thisShiftStatus(setup, rows, plan);
     const runs = runsThisShift(status);
+    const start = runningIndex(rows);
     const estimates = runs
-      ? estimateLine(rows, (wo) => input.rateOf(line, wo.item), input.asOf, defaultBreaks(line), input.clock, input.settings)
+      ? estimateLine(rows, (wo) => input.rateOf(line, wo.item), input.asOf, defaultBreaks(line), input.clock, input.settings, start)
       : rows.map(() => ({ done: null, missing: "" as const }));
     const out: ScheduleRow[] = rows.map((wo, i) => {
       const intl = isInternational(wo, input.internationalOf?.(wo.item));
-      const changeoverAt = i > 0 ? estimates[i - 1].done : null;
-      const code = changeoverInto(rows, i);
+      // Nothing changes over into the running work order (the one before it
+      // didn't run).
+      const changeoverAt = i > start ? estimates[i - 1].done : null;
+      const code = start > 0 && i === start ? "" : changeoverInto(rows, i);
       return {
         wo,
-        first: i === 0,
+        first: i === start,
         code,
         intl,
-        capChanged: i > 0 && !!rows[i - 1].capDescription.trim() && !!wo.capDescription.trim() && !sameText(rows[i - 1].capDescription, wo.capDescription),
+        capChanged: i > 0 && !(start > 0 && i === start) && !!rows[i - 1].capDescription.trim() && !!wo.capDescription.trim() && !sameText(rows[i - 1].capDescription, wo.capDescription),
         countChanged: code === "S1 Count Change",
         estimate: estimates[i],
         changeoverAt,
@@ -564,7 +585,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
       thisShift: setup.thisShift && pickCounts(setup, !!plan?.thisCovered, plan) ? setup.thisShift : ("" as LineStatusPick),
       nextShift: setup.nextShift && pickCounts(setup, !!plan?.nextCovered, plan) ? setup.nextShift : ("" as LineStatusPick),
     };
-    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`)), postPmAfter: plan?.pmBefore ?? "", auto, picks };
+    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`)), postPmAfter: plan?.pmBefore ?? "", runningIndex: start, auto, picks };
   });
   return { lines, end };
 }
@@ -584,7 +605,7 @@ export function scheduleSummary(lines: ScheduleLine[], asOf: Date, end: Date) {
         if (r.code === "S3" || r.code === "S4") major++;
       }
     }
-    const firstDone = l.rows.length > 1 ? l.rows[0].estimate.done : null;
+    const firstDone = l.rows.length > l.runningIndex + 1 ? l.rows[l.runningIndex].estimate.done : null;
     if (firstDone && (!next || firstDone < next.at)) next = { line: l.name, at: firstDone };
   }
   const words: [RunStatus, string][] = [

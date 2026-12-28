@@ -481,7 +481,7 @@ function LinesPanel({
           </thead>
           <tbody>
             {lines.map((line) => {
-              const first = line.rows[0]?.estimate;
+              const first = line.rows[line.runningIndex]?.estimate;
               return (
                 <tr key={line.line} className={`run-line run-line-${line.status ? STATUS_CLASS[line.status] : "none"}`}>
                   <th scope="row">
