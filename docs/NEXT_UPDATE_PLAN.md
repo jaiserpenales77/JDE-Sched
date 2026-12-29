@@ -10,6 +10,28 @@ together.
 
 Nothing yet.
 
+## Planned (not built yet)
+
+Ideas agreed on but not built. Nothing here goes live with an update;
+when one is built and tested it moves up to "What's in the next update".
+
+1. **Line Assignments printout: no gap for lines that aren't running.**
+   Today a line that isn't running is grayed out but keeps a full box's
+   height, so the printout has a big white gap (on 3rd shift's 12/29
+   board, under PTP through Line 7, above Lines 8 to 12). The fix: move
+   the lines that aren't running into one compact row so the running
+   lines sit together, and use the room for bigger names. Mockups to
+   pick from (made-up names; private until shared):
+   https://claude.ai/artifact/XwUVqrTkz67Tx9PR71RdQn
+   - Option A: running lines together, the others as small gray tags in
+     one "Not running" strip.
+   - Option B: same grid as today, a line that isn't running shrinks to
+     its header bar.
+   - Option C: one big card per running line, line number in its status
+     color, the others listed in a side column.
+   Still to decide: which option, and whether it works with the
+   free-form layout (boxes placed by hand) or only the standard one.
+
 ## Running the update
 
 | # | Step | Who | Time |
