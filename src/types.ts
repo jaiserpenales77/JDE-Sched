@@ -266,6 +266,10 @@ export interface PrintAssignSettings {
   // position instead of the automatic flowing grid.
   freeFormLayout: boolean;
   boxLayouts: Record<string, BoxLayout>;
+  // Compact layout: the lines in rows of six, in board order, sized for
+  // you (no custom positions); lines that are down shrink (see
+  // compactRows). Off by default.
+  compactLayout: boolean;
   // "fit": shrink only if the report won't fit one page. "fixed": always
   // print at printScalePercent, even if that runs onto a second page.
   printScaleMode: "fit" | "fixed";

@@ -213,6 +213,7 @@ export const defaultPrintSettings: PrintAssignSettings = {
   mltColor: "#002060",
   freeFormLayout: false,
   boxLayouts: {},
+  compactLayout: false,
   printScaleMode: "fit",
   printScalePercent: 100,
   printMarginMm: 10,

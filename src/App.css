@@ -1628,6 +1628,74 @@ tr.print-line-spacer td {
   flex-direction: column;
 }
 
+/* Compact layout (Customize Print Design): rows decide for themselves. A
+   row with fewer than 4 boxes keeps each box its usual width and shows the
+   lines that are down as slim bars; a busier row shows them as thin
+   sideways strips, and its boxes share the row. */
+.print-compact-row {
+  align-items: stretch;
+}
+.print-compact-row .print-compact-box {
+  flex: 0 0 21.5%;
+}
+.print-compact-row.print-compact-flip .print-compact-box {
+  flex: 1 1 0;
+}
+.print-compact-row .print-assign-name {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.print-compact-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  padding: 3px 7px;
+  background: var(--print-not-scheduled-color, #8c8c8c);
+  color: #fff;
+}
+.print-compact-bar-name {
+  font-size: 11pt;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.print-compact-bar-status {
+  font-size: 7pt;
+  font-weight: 700;
+}
+.print-compact-strip {
+  flex: none;
+  width: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--print-not-scheduled-color, #8c8c8c);
+  color: #fff;
+}
+/* The page editor wraps each one in a clickable box. */
+.page-compact-down.page-compact-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: flex-start;
+  display: flex;
+}
+.page-compact-down.page-compact-strip {
+  flex: none;
+  display: flex;
+}
+.page-compact-down > .print-compact-bar,
+.page-compact-down > .print-compact-strip {
+  flex: 1 1 auto;
+}
+.print-compact-strip > span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 9pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .print-layout-canvas {
   position: relative;
   width: 100%;

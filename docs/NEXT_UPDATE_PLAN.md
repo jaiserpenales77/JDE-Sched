@@ -8,46 +8,37 @@ together.
 
 ## What's in the next update
 
-Nothing yet.
+1. **Line Assignments: "Compact layout" toggle (off by default).** In
+   Customize Print Design for Line Assignments, a new checkbox "Compact
+   layout" (off until a shift turns it on; turning it off brings back
+   today's layout and the shift's own box positions, which are kept).
+   With it on, the lines go in rows of six in board order, placed and
+   sized for you (custom positions pause, and their checkbox greys out).
+   Each row checks itself: with 4 or more boxes in the row, lines that
+   are down become thin sideways strips and the boxes share the row;
+   with fewer, lines that are down stay upright as slim, short gray bars
+   and the boxes keep their usual width. A line is "down" only when it
+   isn't Scheduled and has nobody on it, so no names are ever hidden.
+   Each line stays one box with one header; trainees show as today; the
+   crew badge drops under the line name when a box is narrow. The page
+   always shrinks to fit one sheet, as custom positions do. Mockups:
+   https://claude.ai/artifact/XwUVqrTkz67Tx9PR71RdQn ("4 per row").
+   Tested: unit tests in 3 time zones (down line rule, 4-per-row flip,
+   3 stay bars, every line, order kept), typecheck, lint and build; on a
+   local test database with copies of 3rd shift's 12/29 board: toggle
+   off prints today's layout unchanged; as saved (Lines 8, 9, 10, 12
+   running) the top row is slim bars and the bottom row four boxes and
+   two strips; only Line 7 running with 8 people prints all 8; every
+   line running with Line 7 at 8 people fits one page at 78% (today's
+   layout: 77%); no names cut off and no badge over a line name in any
+   (no page errors, nothing sent to the live database).
 
 ## Planned (not built yet)
 
 Ideas agreed on but not built. Nothing here goes live with an update;
 when one is built and tested it moves up to "What's in the next update".
 
-1. **Line Assignments printout: no gap for lines that aren't running
-   (a "Compact layout" toggle, off by default).** Today a line that isn't
-   running is grayed out but keeps a full box's height, so the printout
-   has a big white gap (on 3rd shift's 12/29 board, under PTP through
-   Line 7, above Lines 8 to 12). Picked layout: the "4 per row" mockups
-   on the mockup canvas (made-up names; private until shared):
-   https://claude.ai/artifact/XwUVqrTkz67Tx9PR71RdQn
-   - **Default stays as today.** The new layout is a toggle, "Compact
-     layout", in Customize Print Design for Line Assignments, off until
-     a shift turns it on. Turning it off brings back today's layout and
-     the shift's own box positions, unchanged.
-   - **With the toggle on, boxes are placed and sized automatically**
-     (fixed: no dragging or resizing; custom box positions are ignored,
-     not deleted). The lines keep their usual order, in the usual two
-     rows (PTP, 1, 3, 5, Stretch, 7 / 8, 9, 10, 11, 12, Rework).
-   - **Each row checks itself.** 4 or more lines running in that row:
-     the lines that are down become thin gray sideways strips ("Line 11 ·
-     not running"), and the running boxes share the rest of the row.
-     Fewer than 4 running: the lines that are down stay upright as slim,
-     short gray bars, and the running boxes keep their normal width. A
-     row with nothing running is one row of slim bars.
-   - **Each line stays one box with one header**, however big its crew
-     (no splitting a crew into two columns).
-   - **Trainees** show as they do today: under the gold TRAINING bar
-     with the cap icon, light-yellow rows, and a gold "+1" on the crew
-     badge; they don't count in the crew number.
-   - **The crew badge drops under the line name when a box is narrow**,
-     so it never covers the name (as on the "Every line" mockup).
-   - The rooms (Label Room, Wash Room, Inside Utility, Maintenance
-     Mechs, Running Next Shift) and the comment box go below the two
-     rows, as on the mockups.
-   Still to check when it's built: a line with a very big crew next to
-   small ones, and the printout on one page with every line running.
+Nothing yet.
 
 ---
 

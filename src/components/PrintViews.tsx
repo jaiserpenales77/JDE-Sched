@@ -49,6 +49,7 @@ import type { BoxesView } from "../scheduleBoxes";
 import { HolidayScene, HolidayStrip, HolidayTitle } from "./HolidayDecor";
 import { activeHolidayTheme, sceneSizeFor } from "../holidayThemes";
 import {
+  compactRows,
   crewBadgeTone,
   dutyCrew,
   extraCounts,
@@ -883,6 +884,24 @@ export function RoomBoxContent({
   );
 }
 
+// Compact layout: a line that's down, as a thin sideways strip (a busy row)
+// or a slim upright bar.
+export function CompactDownLine({ slot, kind }: { slot: LineSlot; kind: "strip" | "bar" }) {
+  const status = slot.status === "PM" ? "PM" : "Not running";
+  return kind === "strip" ? (
+    <div className="print-compact-strip" title={`${slot.line}: ${status}`}>
+      <span>
+        {slot.line} · {status.toLowerCase() === "pm" ? "PM" : "not running"}
+      </span>
+    </div>
+  ) : (
+    <div className="print-compact-bar">
+      <span className="print-compact-bar-name">{slot.line}</span>
+      <span className="print-compact-bar-status">{status}</span>
+    </div>
+  );
+}
+
 // A free-standing note box - fully self-styled (font, colors, border), so
 // unlike LineBoxContent/RoomBoxContent it ignores the shared print
 // settings entirely and just renders the comment's own appearance.
@@ -970,7 +989,7 @@ export function PrintAssignments({ board, employees, settings }: PrintAssignment
         </div>
       )}
 
-      {settings.freeFormLayout ? (
+      {settings.freeFormLayout && !settings.compactLayout ? (
         <div
           className="print-layout-canvas"
           style={{ aspectRatio: settings.orientation === "landscape" ? "11 / 8.5" : "8.5 / 11" }}
@@ -1016,15 +1035,29 @@ export function PrintAssignments({ board, employees, settings }: PrintAssignment
         </div>
       ) : (
         <>
-          {chunk(board.lineSlots, SLOTS_PER_BAND).map((band, bandIdx) => (
-            <div className="print-assign-band-row" key={bandIdx}>
-              {band.map((slot) => (
-                <div className="print-assign-col" key={slot.id}>
-                  <LineBoxContent slot={slot} roleMap={roleMap} settings={settings} />
+          {settings.compactLayout
+            ? compactRows(board.lineSlots, SLOTS_PER_BAND).map((row, rowIdx) => (
+                <div className={`print-assign-band-row print-compact-row${row.flip ? " print-compact-flip" : ""}`} key={rowIdx}>
+                  {row.items.map(({ slot, kind }) =>
+                    kind === "box" ? (
+                      <div className="print-assign-col print-compact-box" key={slot.id}>
+                        <LineBoxContent slot={slot} roleMap={roleMap} settings={settings} />
+                      </div>
+                    ) : (
+                      <CompactDownLine slot={slot} kind={kind} key={slot.id} />
+                    ),
+                  )}
+                </div>
+              ))
+            : chunk(board.lineSlots, SLOTS_PER_BAND).map((band, bandIdx) => (
+                <div className="print-assign-band-row" key={bandIdx}>
+                  {band.map((slot) => (
+                    <div className="print-assign-col" key={slot.id}>
+                      <LineBoxContent slot={slot} roleMap={roleMap} settings={settings} />
+                    </div>
+                  ))}
                 </div>
               ))}
-            </div>
-          ))}
 
           {chunk(roomSections, SLOTS_PER_BAND).map((band, bandIdx) => (
             <div className="print-assign-band-row print-assign-room-row" key={bandIdx}>

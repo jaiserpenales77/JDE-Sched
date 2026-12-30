@@ -1093,7 +1093,9 @@ export default function LineAssignments({
                 <p className="panel-hint">
                   This is the printed page. Drag names between boxes (or in from Unassigned), hover a name and click ✕ to
                   remove it, and click any box — or the title — to edit it in the panel on the right.
-                  {printSettings.freeFormLayout && " Drag a box's ⠿ handle to move it, or its corner to resize it."}
+                  {printSettings.freeFormLayout && !printSettings.compactLayout && " Drag a box's ⠿ handle to move it, or its corner to resize it."}
+                  {printSettings.compactLayout &&
+                    " Compact layout is on: the boxes are placed for you, and lines that aren't running shrink."}
                 </p>
                 <div className="line-status-toolbar">
                   <input

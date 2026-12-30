@@ -344,7 +344,8 @@ function App() {
       // canvas that also sits below the title, so a fixed size there only
       // changes how big the text inside the boxes is, never how many
       // sheets it takes.
-      const freeForm = report === "assignments" && printSettings.freeFormLayout;
+      // Compact layout too: it's meant to fit on one sheet.
+      const freeForm = report === "assignments" && (printSettings.freeFormLayout || printSettings.compactLayout);
       let scale = 1;
       if (!fixed || freeForm) {
         printRoot.classList.add("measuring");

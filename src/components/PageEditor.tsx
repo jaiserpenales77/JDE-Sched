@@ -27,6 +27,7 @@ import {
   statusKey,
 } from "../printLayout";
 import {
+  compactRows,
   crewBadgeTone,
   describeExtras,
   DRAG_MIME,
@@ -41,7 +42,7 @@ import {
   staffingOff,
 } from "../assignmentLogic";
 import type { SlotCoverage } from "../assignmentLogic";
-import { CommentBoxContent, ExtraBubbles, ExtraDivider, ExtraParts, TallyRow } from "./PrintViews";
+import { CommentBoxContent, CompactDownLine, ExtraBubbles, ExtraDivider, ExtraParts, TallyRow } from "./PrintViews";
 import { boxFitCqw } from "../dailyQuote";
 import PersonPicker from "./PersonPicker";
 import type { ChipWarning, NameStatus } from "./NameMultiSelect";
@@ -101,7 +102,8 @@ export default function PageEditor({
   const [guides, setGuides] = useState<{ x?: number; y?: number }>({});
   const [dropTarget, setDropTarget] = useState<string | null>(null);
 
-  const freeForm = settings.freeFormLayout;
+  // Compact layout places the boxes itself, so custom positions don't apply.
+  const freeForm = settings.freeFormLayout && !settings.compactLayout;
   const printedRooms = settings.includeRoomSections ? board.roomSections : [];
   const printedComments = board.comments.filter((c) => c.includeInPrint);
 
@@ -469,20 +471,39 @@ export default function PageEditor({
           </div>
         ) : (
           <>
-            {chunk(board.lineSlots, SLOTS_PER_BAND).map((band, bandIdx) => (
-              <div className="print-assign-band-row" key={bandIdx}>
-                {band.map((slot) => (
-                  <div
-                    key={slot.id}
-                    className={boxClasses("print-assign-col", slot.id, "line", lineWarnClass(slot))}
-                    onClick={select({ kind: "line", id: slot.id })}
-                    {...dropProps(slot.id)}
-                  >
-                    {lineContent(slot)}
+            {settings.compactLayout
+              ? compactRows(board.lineSlots, SLOTS_PER_BAND).map((row, rowIdx) => (
+                  <div className={`print-assign-band-row print-compact-row${row.flip ? " print-compact-flip" : ""}`} key={rowIdx}>
+                    {row.items.map(({ slot, kind }) => (
+                      <div
+                        key={slot.id}
+                        className={
+                          kind === "box"
+                            ? boxClasses("print-assign-col print-compact-box", slot.id, "line", lineWarnClass(slot))
+                            : boxClasses(`page-compact-down page-compact-${kind}`, slot.id, "line")
+                        }
+                        onClick={select({ kind: "line", id: slot.id })}
+                        {...dropProps(slot.id)}
+                      >
+                        {kind === "box" ? lineContent(slot) : <CompactDownLine slot={slot} kind={kind} />}
+                      </div>
+                    ))}
+                  </div>
+                ))
+              : chunk(board.lineSlots, SLOTS_PER_BAND).map((band, bandIdx) => (
+                  <div className="print-assign-band-row" key={bandIdx}>
+                    {band.map((slot) => (
+                      <div
+                        key={slot.id}
+                        className={boxClasses("print-assign-col", slot.id, "line", lineWarnClass(slot))}
+                        onClick={select({ kind: "line", id: slot.id })}
+                        {...dropProps(slot.id)}
+                      >
+                        {lineContent(slot)}
+                      </div>
+                    ))}
                   </div>
                 ))}
-              </div>
-            ))}
             {chunk(printedRooms, SLOTS_PER_BAND).map((band, bandIdx) => (
               <div className="print-assign-band-row print-assign-room-row" key={bandIdx}>
                 {band.map((section) => (

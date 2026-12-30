@@ -137,10 +137,21 @@ export default function PrintDesignSettings({ settings, setSettings }: Props) {
             <label className="print-design-checkbox">
               <input
                 type="checkbox"
+                checked={settings.compactLayout}
+                onChange={(e) => set("compactLayout", e.target.checked)}
+              />
+              Compact layout: lines that aren't running shrink, so the running lines sit together (boxes are placed
+              for you)
+            </label>
+            <label className="print-design-checkbox">
+              <input
+                type="checkbox"
                 checked={settings.freeFormLayout}
+                disabled={settings.compactLayout}
                 onChange={(e) => set("freeFormLayout", e.target.checked)}
               />
               Use custom box positions (drag &amp; resize boxes on the page above)
+              {settings.compactLayout && settings.freeFormLayout ? " (paused while Compact layout is on; your positions are kept)" : ""}
             </label>
           </div>
 

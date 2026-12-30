@@ -396,3 +396,46 @@ export function autoFillFromPrimaryLines(
 
   return { lineSlots, roomSections, placed, skipped };
 }
+
+// ---- Compact layout (Customize Print Design) ----
+
+// A line that's down: not Scheduled and nobody on it. One with people on
+// it keeps its box, so no names are ever hidden.
+export function isDownLine(slot: LineSlot): boolean {
+  return slot.status !== "Scheduled" && parseNames(slot.assigned).length === 0;
+}
+
+// Lines that are down flip to thin sideways strips once this many lines
+// in their row have a box.
+export const COMPACT_FLIP_AT = 4;
+
+export interface CompactItem {
+  slot: LineSlot;
+  // "box": the line's usual box; "strip": a thin sideways strip; "bar": a
+  // slim, short upright bar.
+  kind: "box" | "strip" | "bar";
+}
+export interface CompactRow {
+  items: CompactItem[];
+  // At least COMPACT_FLIP_AT boxes: down lines are strips and the boxes
+  // share the row; fewer: down lines are slim bars, boxes keep their width.
+  flip: boolean;
+  boxes: number;
+}
+
+// The lines in rows of `perRow`, in board order; each row decides for
+// itself from how many of its lines have a box.
+export function compactRows(slots: LineSlot[], perRow = 6): CompactRow[] {
+  const rows: CompactRow[] = [];
+  for (let i = 0; i < slots.length; i += perRow) {
+    const row = slots.slice(i, i + perRow);
+    const boxes = row.filter((s) => !isDownLine(s)).length;
+    const flip = boxes >= COMPACT_FLIP_AT;
+    rows.push({
+      boxes,
+      flip,
+      items: row.map((slot) => ({ slot, kind: !isDownLine(slot) ? "box" : flip ? "strip" : "bar" })),
+    });
+  }
+  return rows;
+}
