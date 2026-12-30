@@ -15,44 +15,39 @@ Nothing yet.
 Ideas agreed on but not built. Nothing here goes live with an update;
 when one is built and tested it moves up to "What's in the next update".
 
-1. **Line Assignments printout: no gap for lines that aren't running.**
-   Today a line that isn't running is grayed out but keeps a full box's
-   height, so the printout has a big white gap (on 3rd shift's 12/29
-   board, under PTP through Line 7, above Lines 8 to 12). The fix: move
-   the lines that aren't running into one compact row so the running
-   lines sit together, and use the room for bigger names. Mockups to
-   pick from (made-up names; private until shared):
+1. **Line Assignments printout: no gap for lines that aren't running
+   (a "Compact layout" toggle, off by default).** Today a line that isn't
+   running is grayed out but keeps a full box's height, so the printout
+   has a big white gap (on 3rd shift's 12/29 board, under PTP through
+   Line 7, above Lines 8 to 12). Picked layout: the "4 per row" mockups
+   on the mockup canvas (made-up names; private until shared):
    https://claude.ai/artifact/XwUVqrTkz67Tx9PR71RdQn
-   - Option A: running lines together, the others as small gray tags in
-     one "Not running" strip.
-   - Option B: same grid as today, a line that isn't running shrinks to
-     its header bar.
-   - Option C: one big card per running line, line number in its status
-     color, the others listed in a side column.
-   Still to decide: which option, and whether it works with the
-   free-form layout (boxes placed by hand) or only the standard one.
-
-## Running the update
-
-| # | Step | Who | Time |
-|---|------|-----|------|
-| 1 | Bring in anything newer from the live app, then re-run the checks and browser tests | Claude | 10 min |
-| 2 | Update the Job Instruction, if the update changes what people do | Claude | 10 min |
-| 3 | Release it: LineUp, and (when this update has Hub changes) the Hub's `claude/next-update` into its live branch `claude/modest-gauss-y18sdh` | Claude | 2–15 min |
-| 4 | Check the new version (each item lists what to look at) | You | 5 min |
-| 5 | Send the announcement (written with each item) | You | – |
-
-## If something goes wrong
-
-Claude puts the previous version back, and it's live again in a few
-minutes.
-
-## Adding to this plan
-
-Each new change is built and tested on this branch first, then added
-under "What's in the next update": what changes for people, anything it
-needs outside the app (rules, logins), how to check it, and what to do
-once it's live.
+   - **Default stays as today.** The new layout is a toggle, "Compact
+     layout", in Customize Print Design for Line Assignments, off until
+     a shift turns it on. Turning it off brings back today's layout and
+     the shift's own box positions, unchanged.
+   - **With the toggle on, boxes are placed and sized automatically**
+     (fixed: no dragging or resizing; custom box positions are ignored,
+     not deleted). The lines keep their usual order, in the usual two
+     rows (PTP, 1, 3, 5, Stretch, 7 / 8, 9, 10, 11, 12, Rework).
+   - **Each row checks itself.** 4 or more lines running in that row:
+     the lines that are down become thin gray sideways strips ("Line 11 ·
+     not running"), and the running boxes share the rest of the row.
+     Fewer than 4 running: the lines that are down stay upright as slim,
+     short gray bars, and the running boxes keep their normal width. A
+     row with nothing running is one row of slim bars.
+   - **Each line stays one box with one header**, however big its crew
+     (no splitting a crew into two columns).
+   - **Trainees** show as they do today: under the gold TRAINING bar
+     with the cap icon, light-yellow rows, and a gold "+1" on the crew
+     badge; they don't count in the crew number.
+   - **The crew badge drops under the line name when a box is narrow**,
+     so it never covers the name (as on the "Every line" mockup).
+   - The rooms (Label Room, Wash Room, Inside Utility, Maintenance
+     Mechs, Running Next Shift) and the comment box go below the two
+     rows, as on the mockups.
+   Still to check when it's built: a line with a very big crew next to
+   small ones, and the printout on one page with every line running.
 
 ---
 
