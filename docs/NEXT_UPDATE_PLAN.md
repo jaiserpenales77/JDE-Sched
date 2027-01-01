@@ -10,7 +10,7 @@ together.
 
 1. **Allergen PPE line note.** A line running an allergen this shift gets
    a note across the top of its box: "Allergen running on this line (M).
-   Please wear the required red-colored allergen PPE." (the allergen codes in
+   Please wear the required allergen PPE." (the allergen codes in
    brackets). It counts
    the work order the line is on now and each one after it whose
    changeover starts before the shift ends; one with no time yet, a
@@ -23,6 +23,17 @@ together.
    typecheck, lint and build; on the test database with the sample data,
    Line 8 (running 2681041, allergen M) gets the note and Line 9 (no
    allergen) doesn't (no page errors, nothing sent to the live database).
+2. **Dumping line note.** The same way, a line dumping this shift (a work
+   order on bulk item A662 or A624, the same rule as the Dumping
+   highlight) gets "Dumping running on this line (A624)." with the bulk
+   items in brackets, right after the allergen note; the Lines panel
+   shows "+ Dumping note". The Dumping changeover note under the row stays
+   as it is. Tested: unit tests in 3 time zones (wording, A662 / A624,
+   running WO, later WO inside / after the shift, not running, not a
+   dumping bulk, note order), typecheck, lint and build; on the test
+   database with the sample data changed to put A624 on Line 8's next
+   work order, Line 8 shows both notes (no page errors, nothing sent to
+   the live database).
 
 ## Planned (not built yet)
 

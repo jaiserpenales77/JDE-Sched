@@ -24,7 +24,7 @@ import {
   formatClock,
   parseClock,
 } from "../scheduleLogic";
-import { asOfNow, defaultLineSetup, LINE_NOTE_MAX, lineKey, lineNumber, ALLERGEN_NOTE_PREFIX, outOfSeqNote, PM_PREP_NOTE, POST_PM_NOTE, whenText } from "../scheduleRun";
+import { asOfNow, defaultLineSetup, LINE_NOTE_MAX, lineKey, lineNumber, ALLERGEN_NOTE_PREFIX, DUMPING_NOTE_PREFIX, outOfSeqNote, PM_PREP_NOTE, POST_PM_NOTE, whenText } from "../scheduleRun";
 import { compareKeys, planShiftLabel } from "../linePlan";
 import type { WeekPlan } from "../linePlan";
 import type { ScheduleLine } from "../scheduleRun";
@@ -523,6 +523,13 @@ function LinesPanel({
                       .map((n) => (
                         <span key={n} className="run-note-auto" title={n}>
                           + Allergen PPE note
+                        </span>
+                      ))}
+                    {line.lineNotes
+                      .filter((n) => n.startsWith(DUMPING_NOTE_PREFIX))
+                      .map((n) => (
+                        <span key={n} className="run-note-auto" title={n}>
+                          + Dumping note
                         </span>
                       ))}
                     {line.rows
