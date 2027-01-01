@@ -527,9 +527,10 @@ export function allergensThisShift(rows: { wo: WorkOrder; changeoverAt: Date | n
 }
 
 // A line dumping this shift (a work order on a dumping bulk item, as the
-// Dumping highlight). `bulks`: those bulk items ("A624").
-export const DUMPING_NOTE_PREFIX = "Dumping running on this line";
-export const dumpingNote = (bulks: string[]) => `${DUMPING_NOTE_PREFIX}${bulks.length ? ` (${bulks.join(", ")})` : ""}.`;
+// Dumping highlight). dumpingThisShift gives those bulk items ("A624").
+export const DUMPING_NOTE_PREFIX = "Dumping work order in progress";
+// Jay's wording; the bulk items aren't named in it.
+export const dumpingNote = (_bulks: string[]) => `${DUMPING_NOTE_PREFIX}. Please follow safe rotation protocols.`;
 export function dumpingThisShift(rows: { wo: WorkOrder; changeoverAt: Date | null }[], start: number, runs: boolean, end: Date): string[] {
   return thisShift(rows, start, runs, end, (wo) => (isDumping(wo) ? wo.bulkItem.trim().toUpperCase() : ""));
 }
