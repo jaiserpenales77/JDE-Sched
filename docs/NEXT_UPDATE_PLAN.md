@@ -8,6 +8,21 @@ together.
 
 ## What's in the next update
 
+Nothing yet.
+
+## Planned (not built yet)
+
+Ideas agreed on but not built. Nothing here goes live with an update;
+when one is built and tested it moves up to "What's in the next update".
+
+Nothing yet.
+
+---
+
+## Released
+
+### 2027-01-01: Line Assignments Compact layout toggle (off by default)
+
 1. **Line Assignments: "Compact layout" toggle (off by default).** In
    Customize Print Design for Line Assignments, a new checkbox "Compact
    layout" (off until a shift turns it on; turning it off brings back
@@ -32,17 +47,6 @@ together.
    line running with Line 7 at 8 people fits one page at 78% (today's
    layout: 77%); no names cut off and no badge over a line name in any
    (no page errors, nothing sent to the live database).
-
-## Planned (not built yet)
-
-Ideas agreed on but not built. Nothing here goes live with an update;
-when one is built and tested it moves up to "What's in the next update".
-
-Nothing yet.
-
----
-
-## Released
 
 ### 2026-12-28: A662 counts as dumping again
 
