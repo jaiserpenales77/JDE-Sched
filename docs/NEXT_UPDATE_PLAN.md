@@ -10,7 +10,7 @@ together.
 
 1. **Allergen PPE line note.** A line running an allergen this shift gets
    a note across the top of its box: "Allergen running on this line (M).
-   Please wear the required red-colored PPE." (the allergen codes in
+   Please wear the required red-colored allergen PPE." (the allergen codes in
    brackets). It counts
    the work order the line is on now and each one after it whose
    changeover starts before the shift ends; one with no time yet, a
