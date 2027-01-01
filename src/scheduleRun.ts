@@ -493,25 +493,48 @@ export function runningIndex(rows: WorkOrder[]): number {
   return rows.slice(0, i).every((wo) => pct(wo) === 0 || pct(wo) >= 100) ? i : 0;
 }
 
+// A line running an allergen this shift. `codes`: the allergen codes
+// ("S", "M"), in order.
+export const ALLERGEN_NOTE_PREFIX = "Allergen running on this line";
+export const allergenNote = (codes: string[]) =>
+  `${ALLERGEN_NOTE_PREFIX}${codes.length ? ` (${codes.join(", ")})` : ""}. Wear the required PPE.`;
+
+// The allergen codes a running line makes this shift: the work order it's
+// on now, and each after it whose changeover starts before the shift ends
+// (one with no time yet doesn't count). No allergen, or not running: none.
+export function allergensThisShift(rows: { wo: WorkOrder; changeoverAt: Date | null }[], start: number, runs: boolean, end: Date): string[] {
+  if (!runs) return [];
+  const codes: string[] = [];
+  rows.forEach((r, i) => {
+    if (i < start) return;
+    if (i > start && !(r.changeoverAt && r.changeoverAt < end)) return;
+    const code = allergenOf(r.wo);
+    if (code && !codes.includes(code)) codes.push(code);
+  });
+  return codes;
+}
+
 // A line that runs this shift for the first time since a PM (week plan).
 // Printed with the title in bold and the rest smaller, in italics.
 export const POST_PM_TITLE = "Post Planned Maintenance";
 export const POST_PM_TEXT = "Provide feedback on any issues that occurred after the PM.";
 export const POST_PM_NOTE = `${POST_PM_TITLE}: ${POST_PM_TEXT}`;
 
-// The notes for a line's box: a work order started out of sequence (any
-// status), Post PM when it runs this shift for the first time since a PM, PM
-// prep when it runs this shift and next shift is PM / Cleaning, then the typed
-// note.
+// The notes for a line's box: an allergen running this shift (wear the
+// PPE), a work order started out of sequence (any status), Post PM when it
+// runs this shift for the first time since a PM, PM prep when it runs this
+// shift and next shift is PM / Cleaning, then the typed note.
 export function lineNotesFor(
   runs: boolean,
   next: RunStatus | "",
   typed: string | undefined,
   pmBefore?: string,
   outOfSeqWos: string[] = [],
+  allergens: string[] = [],
 ): string[] {
   const note = String(typed ?? "").replace(/\s+/g, " ").trim();
   return [
+    ...(runs && allergens.length ? [allergenNote(allergens)] : []),
     ...outOfSeqWos.map((wo) => outOfSeqNote(wo)),
     ...(runs && pmBefore ? [POST_PM_NOTE] : []),
     ...(runs && next === "PM / CLEANING" ? [PM_PREP_NOTE] : []),
@@ -585,7 +608,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
       thisShift: setup.thisShift && pickCounts(setup, !!plan?.thisCovered, plan) ? setup.thisShift : ("" as LineStatusPick),
       nextShift: setup.nextShift && pickCounts(setup, !!plan?.nextCovered, plan) ? setup.nextShift : ("" as LineStatusPick),
     };
-    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`)), postPmAfter: plan?.pmBefore ?? "", runningIndex: start, auto, picks };
+    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`), allergensThisShift(out, start, runs, end)), postPmAfter: plan?.pmBefore ?? "", runningIndex: start, auto, picks };
   });
   return { lines, end };
 }
