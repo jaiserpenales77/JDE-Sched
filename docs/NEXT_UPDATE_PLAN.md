@@ -26,7 +26,7 @@ together.
 2. **Dumping line note.** The same way, a line dumping this shift (a work
    order on bulk item A662 or A624, the same rule as the Dumping
    highlight) gets "Dumping work order in progress. Please follow safe
-   rotation protocols.", right after the allergen note; the Lines panel
+   rotation schedule.", right after the allergen note; the Lines panel
    shows "+ Dumping note". The Dumping changeover note under the row stays
    as it is. Tested: unit tests in 3 time zones (wording, A662 / A624,
    running WO, later WO inside / after the shift, not running, not a
