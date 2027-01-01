@@ -495,7 +495,7 @@ export function runningIndex(rows: WorkOrder[]): number {
 
 // A line whose running work order is an allergen. `codes`: its allergen
 // code ("S", "M").
-export const ALLERGEN_NOTE_PREFIX = "Allergen running on this line";
+export const ALLERGEN_NOTE_PREFIX = "Allergen work order in progress";
 export const allergenNote = (codes: string[]) =>
   `${ALLERGEN_NOTE_PREFIX}${codes.length ? ` (${codes.join(", ")})` : ""}. Please wear the required allergen PPE.`;
 

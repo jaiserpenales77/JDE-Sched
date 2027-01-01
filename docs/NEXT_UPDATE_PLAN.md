@@ -10,7 +10,7 @@ together.
 
 1. **Allergen PPE line note.** A running line whose current work order
    (the one in progress) is an allergen gets a note across the top of its
-   box: "Allergen running on this line (M). Please wear the required
+   box: "Allergen work order in progress (M). Please wear the required
    allergen PPE." (its allergen code in brackets). An allergen work order
    later on doesn't count until it starts. "Allergen" is the same as the
    schedule's allergen highlight (any code but N, including the Hub's
