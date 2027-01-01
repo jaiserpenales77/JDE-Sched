@@ -526,13 +526,16 @@ export function allergensThisShift(rows: { wo: WorkOrder; changeoverAt: Date | n
   return thisShift(rows, start, runs, end, allergenOf);
 }
 
-// A line dumping this shift (a work order on a dumping bulk item, as the
-// Dumping highlight). dumpingThisShift gives those bulk items ("A624").
+// A line dumping now (the work order it's running is on a dumping bulk
+// item, as the Dumping highlight). dumpingThisShift gives that bulk item.
 export const DUMPING_NOTE_PREFIX = "Dumping work order in progress";
 // Jay's wording; the bulk items aren't named in it.
 export const dumpingNote = (_bulks: string[]) => `${DUMPING_NOTE_PREFIX}. Please follow safe rotation schedule.`;
-export function dumpingThisShift(rows: { wo: WorkOrder; changeoverAt: Date | null }[], start: number, runs: boolean, end: Date): string[] {
-  return thisShift(rows, start, runs, end, (wo) => (isDumping(wo) ? wo.bulkItem.trim().toUpperCase() : ""));
+// Only the work order the line is running now counts: a dumping one later
+// on doesn't, until it starts.
+export function dumpingThisShift(rows: { wo: WorkOrder; changeoverAt: Date | null }[], start: number, runs: boolean): string[] {
+  const wo = runs ? rows[start]?.wo : undefined;
+  return wo && isDumping(wo) ? [wo.bulkItem.trim().toUpperCase()] : [];
 }
 
 // A line that runs this shift for the first time since a PM (week plan).
@@ -631,7 +634,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
       thisShift: setup.thisShift && pickCounts(setup, !!plan?.thisCovered, plan) ? setup.thisShift : ("" as LineStatusPick),
       nextShift: setup.nextShift && pickCounts(setup, !!plan?.nextCovered, plan) ? setup.nextShift : ("" as LineStatusPick),
     };
-    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`), allergensThisShift(out, start, runs, end), dumpingThisShift(out, start, runs, end)), postPmAfter: plan?.pmBefore ?? "", runningIndex: start, auto, picks };
+    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`), allergensThisShift(out, start, runs, end), dumpingThisShift(out, start, runs)), postPmAfter: plan?.pmBefore ?? "", runningIndex: start, auto, picks };
   });
   return { lines, end };
 }

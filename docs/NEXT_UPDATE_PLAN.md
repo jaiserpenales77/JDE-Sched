@@ -23,17 +23,19 @@ together.
    typecheck, lint and build; on the test database with the sample data,
    Line 8 (running 2681041, allergen M) gets the note and Line 9 (no
    allergen) doesn't (no page errors, nothing sent to the live database).
-2. **Dumping line note.** The same way, a line dumping this shift (a work
-   order on bulk item A662 or A624, the same rule as the Dumping
-   highlight) gets "Dumping work order in progress. Please follow safe
+2. **Dumping line note.** A running line whose current work order is
+   dumping (bulk item A662 or A624, the same rule as the Dumping
+   highlight; a dumping work order later on doesn't count until it
+   starts) gets "Dumping work order in progress. Please follow safe
    rotation schedule.", right after the allergen note; the Lines panel
    shows "+ Dumping note". The Dumping changeover note under the row stays
-   as it is. Tested: unit tests in 3 time zones (wording, A662 / A624,
-   running WO, later WO inside / after the shift, not running, not a
-   dumping bulk, note order), typecheck, lint and build; on the test
-   database with the sample data changed to put A624 on Line 8's next
-   work order, Line 8 shows both notes (no page errors, nothing sent to
-   the live database).
+   as it is. Tested: unit tests in 3 time zones (wording, running WO
+   dumping, next WO dumping but not started, running out of sequence,
+   not running, not a dumping bulk, note order), typecheck, lint and
+   build; on the test database with the sample data, Line 8 (running
+   allergen 2681041, next WO on A624) shows only the allergen note, and
+   with A624 on the running WO it shows the dumping note (no page
+   errors, nothing sent to the live database).
 
 ## Planned (not built yet)
 
