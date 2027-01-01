@@ -8,6 +8,21 @@ together.
 
 ## What's in the next update
 
+Nothing yet.
+
+## Planned (not built yet)
+
+Ideas agreed on but not built. Nothing here goes live with an update;
+when one is built and tested it moves up to "What's in the next update".
+
+Nothing yet.
+
+---
+
+## Released
+
+### 2027-01-01: Allergen and dumping line notes
+
 1. **Allergen PPE line note.** A running line whose current work order
    (the one in progress) is an allergen gets a note across the top of its
    box: "Allergen work order in progress (M). Please wear the required
@@ -34,17 +49,6 @@ together.
    allergen 2681041, next WO on A624) shows only the allergen note, and
    with A624 on the running WO it shows the dumping note (no page
    errors, nothing sent to the live database).
-
-## Planned (not built yet)
-
-Ideas agreed on but not built. Nothing here goes live with an update;
-when one is built and tested it moves up to "What's in the next update".
-
-Nothing yet.
-
----
-
-## Released
 
 ### 2027-01-01: Line Assignments Compact layout toggle (off by default)
 
