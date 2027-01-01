@@ -497,7 +497,7 @@ export function runningIndex(rows: WorkOrder[]): number {
 // ("S", "M"), in order.
 export const ALLERGEN_NOTE_PREFIX = "Allergen running on this line";
 export const allergenNote = (codes: string[]) =>
-  `${ALLERGEN_NOTE_PREFIX}${codes.length ? ` (${codes.join(", ")})` : ""}. Wear the required PPE.`;
+  `${ALLERGEN_NOTE_PREFIX}${codes.length ? ` (${codes.join(", ")})` : ""}. Please wear the required red-colored PPE.`;
 
 // The allergen codes a running line makes this shift: the work order it's
 // on now, and each after it whose changeover starts before the shift ends
