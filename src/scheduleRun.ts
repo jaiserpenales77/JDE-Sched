@@ -493,37 +493,24 @@ export function runningIndex(rows: WorkOrder[]): number {
   return rows.slice(0, i).every((wo) => pct(wo) === 0 || pct(wo) >= 100) ? i : 0;
 }
 
-// A line running an allergen this shift. `codes`: the allergen codes
-// ("S", "M"), in order.
+// A line whose running work order is an allergen. `codes`: its allergen
+// code ("S", "M").
 export const ALLERGEN_NOTE_PREFIX = "Allergen running on this line";
 export const allergenNote = (codes: string[]) =>
   `${ALLERGEN_NOTE_PREFIX}${codes.length ? ` (${codes.join(", ")})` : ""}. Please wear the required allergen PPE.`;
 
-// What a running line makes this shift: the work order it's on now, and
-// each after it whose changeover starts before the shift ends (one with no
-// time yet doesn't count). `pick` gives a work order's code ("" for none);
-// each code once, in order. Not running: none.
-function thisShift(
-  rows: { wo: WorkOrder; changeoverAt: Date | null }[],
-  start: number,
-  runs: boolean,
-  end: Date,
-  pick: (wo: WorkOrder) => string,
-): string[] {
-  if (!runs) return [];
-  const codes: string[] = [];
-  rows.forEach((r, i) => {
-    if (i < start) return;
-    if (i > start && !(r.changeoverAt && r.changeoverAt < end)) return;
-    const code = pick(r.wo);
-    if (code && !codes.includes(code)) codes.push(code);
-  });
-  return codes;
+// A line note reflects only the work order the line is running now
+// (its running one, see runningIndex): `pick` gives that work order's
+// code ("" for none). Not running: none.
+function runningNow(rows: { wo: WorkOrder }[], start: number, runs: boolean, pick: (wo: WorkOrder) => string): string[] {
+  const wo = runs ? rows[start]?.wo : undefined;
+  const code = wo ? pick(wo) : "";
+  return code ? [code] : [];
 }
 
-// The allergen codes a running line makes this shift.
-export function allergensThisShift(rows: { wo: WorkOrder; changeoverAt: Date | null }[], start: number, runs: boolean, end: Date): string[] {
-  return thisShift(rows, start, runs, end, allergenOf);
+// The allergen code of the work order a running line is on now.
+export function allergensThisShift(rows: { wo: WorkOrder }[], start: number, runs: boolean): string[] {
+  return runningNow(rows, start, runs, allergenOf);
 }
 
 // A line dumping now (the work order it's running is on a dumping bulk
@@ -533,9 +520,8 @@ export const DUMPING_NOTE_PREFIX = "Dumping work order in progress";
 export const dumpingNote = (_bulks: string[]) => `${DUMPING_NOTE_PREFIX}. Please follow safe rotation schedule.`;
 // Only the work order the line is running now counts: a dumping one later
 // on doesn't, until it starts.
-export function dumpingThisShift(rows: { wo: WorkOrder; changeoverAt: Date | null }[], start: number, runs: boolean): string[] {
-  const wo = runs ? rows[start]?.wo : undefined;
-  return wo && isDumping(wo) ? [wo.bulkItem.trim().toUpperCase()] : [];
+export function dumpingThisShift(rows: { wo: WorkOrder }[], start: number, runs: boolean): string[] {
+  return runningNow(rows, start, runs, (wo) => (isDumping(wo) ? wo.bulkItem.trim().toUpperCase() : ""));
 }
 
 // A line that runs this shift for the first time since a PM (week plan).
@@ -634,7 +620,7 @@ export function buildSchedule(input: ScheduleRunInput): { lines: ScheduleLine[];
       thisShift: setup.thisShift && pickCounts(setup, !!plan?.thisCovered, plan) ? setup.thisShift : ("" as LineStatusPick),
       nextShift: setup.nextShift && pickCounts(setup, !!plan?.nextCovered, plan) ? setup.nextShift : ("" as LineStatusPick),
     };
-    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`), allergensThisShift(out, start, runs, end), dumpingThisShift(out, start, runs)), postPmAfter: plan?.pmBefore ?? "", runningIndex: start, auto, picks };
+    return { line, setup, name: setup.name || line, status, next, runs, rows: out, lineNotes: lineNotesFor(runs, next, setup.note, plan?.pmBefore, out.filter((r) => r.startedOutOfSeq).map((r) => r.wo.wo.trim() || `Seq ${r.wo.seq}`), allergensThisShift(out, start, runs), dumpingThisShift(out, start, runs)), postPmAfter: plan?.pmBefore ?? "", runningIndex: start, auto, picks };
   });
   return { lines, end };
 }

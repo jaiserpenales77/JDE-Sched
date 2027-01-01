@@ -8,21 +8,19 @@ together.
 
 ## What's in the next update
 
-1. **Allergen PPE line note.** A line running an allergen this shift gets
-   a note across the top of its box: "Allergen running on this line (M).
-   Please wear the required allergen PPE." (the allergen codes in
-   brackets). It counts
-   the work order the line is on now and each one after it whose
-   changeover starts before the shift ends; one with no time yet, a
-   skipped one, or a line that isn't running doesn't count. "Allergen"
-   is the same as the schedule's allergen highlight (any code but N,
-   including the Hub's allergen list). It comes first, before the other
-   notes; the Lines panel shows "+ Allergen PPE note". Tested: unit tests
-   in 3 time zones (wording, running WO, later WO inside / after the
-   shift, no time yet, skipped, not running, each code once, note order),
-   typecheck, lint and build; on the test database with the sample data,
-   Line 8 (running 2681041, allergen M) gets the note and Line 9 (no
-   allergen) doesn't (no page errors, nothing sent to the live database).
+1. **Allergen PPE line note.** A running line whose current work order
+   (the one in progress) is an allergen gets a note across the top of its
+   box: "Allergen running on this line (M). Please wear the required
+   allergen PPE." (its allergen code in brackets). An allergen work order
+   later on doesn't count until it starts. "Allergen" is the same as the
+   schedule's allergen highlight (any code but N, including the Hub's
+   allergen list). It comes first, before the other notes; the Lines
+   panel shows "+ Allergen PPE note". Tested: unit tests in 3 time zones
+   (wording, running WO, next WO not started, skipped, running out of
+   sequence, not running, note order), typecheck, lint and build; on the
+   test database with the sample data, Line 8 (running 2681041, allergen
+   M) gets the note and Line 9 (no allergen) doesn't (no page errors,
+   nothing sent to the live database).
 2. **Dumping line note.** A running line whose current work order is
    dumping (bulk item A662 or A624, the same rule as the Dumping
    highlight; a dumping work order later on doesn't count until it
